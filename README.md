@@ -6,7 +6,7 @@
 [![Engine: Three.js r128 | A-Frame](https://img.shields.io/badge/Engine-Three.js%20r128%20%7C%20A--Frame-black?logo=three.js&logoColor=white)](https://threejs.org)
 [![Rendering: WebGL 2.0 PBR](https://img.shields.io/badge/Rendering-WebGL%202.0%20PBR-orange?logo=webgl&logoColor=white)](https://get.webgl.org/)
 [![Architektur: Modular (< 800 Zeilen)](https://img.shields.io/badge/Architektur-Modular%20%3C%20800%20Zeilen-blueviolet)](#architektur--modulstruktur-js)
-[![Specs: 14 Bereiche | 72 Specs](https://img.shields.io/badge/Specs-14%20Bereiche%20%7C%2072%20Specs-brightgreen)](#fachliche-spezifikationen--produktwissen-specsyaml)
+[![Specs: 16 Bereiche | 92 Specs](https://img.shields.io/badge/Specs-16%20Bereiche%20%7C%2092%20Specs-brightgreen)](#fachliche-spezifikationen--produktwissen-specsyaml)
 [![Tests: Headless Edge PASS](https://img.shields.io/badge/Tests-Headless%20Edge%20PASS-success)](#tests--automatisierte-qualitätssicherung)
 [![Agent: Google Antigravity](https://img.shields.io/badge/Agent-Google%20Antigravity-orange?logo=google&logoColor=white)](https://antigravity.google)
 [![Waffenfrei: 100% Kinderfreundlich](https://img.shields.io/badge/Waffenfrei-100%25%20Kinderfreundlich-ff69b4)](#überblick--kernfeatures)
@@ -16,7 +16,7 @@
 ## Inhaltsverzeichnis
 
 1. [Überblick & Kernfeatures](#überblick--kernfeatures)
-2. [Die 6 Spielwelten & Kontinente](#die-6-spielwelten--kontinente)
+2. [Die 7 Spielwelten & Kontinente](#die-7-spielwelten--kontinente)
 3. [Fahrzeuge, Züge, Flugzeuge, Schiffe & Avatare](#fahrzeuge-züge-flugzeuge-schiffe--avatare)
 4. [Interaktives Steuerpult & Cockpit-Referenz](#interaktives-steuerpult--cockpit-referenz)
 5. [Systemvoraussetzungen & GPU-Optimierung](#systemvoraussetzungen--gpu-optimierung)
@@ -44,7 +44,7 @@ Die **3D-Modelleisenbahn & Abenteuerwelt** verwirklicht den Traum einer riesigen
 
 ---
 
-## Die 6 Spielwelten & Kontinente
+## Die 7 Spielwelten & Kontinente
 
 Alle Regionen sind über Straßen, Schienenstrecken, Tunnel, Seewege oder Flugrouten nahtlos miteinander verbunden oder per Schnellreise-HUD in Sekunden erreichbar:
 
@@ -55,6 +55,7 @@ flowchart TD
     TUNNEL["🚇 Tauern-Autobahntunnel<br/>(2-spurig, 180m Bergmassiv)"]
     SCHNEE["❄️ Magische Schneewelt<br/>(Schneesturm, Skilift, Eisbögen, Rodelbahn)"]
     SEE["🌊 Atlantik & Schifffahrtslinie<br/>(Autofähre 'Mein Schiff', Wellengang)"]
+    IT["🇮🇹 Italien-Insel & F1-Rennstrecke<br/>(Mercedes #12, Kolosseum, Südtirol, Venedig)"]
     USA["🇺🇸 USA & Grand Canyon<br/>(Freiheitsstatue, Sandsteincanyons, US-Train)"]
     MEX["🇲🇽 Mexiko & Kupfer-Canyon<br/>(Maya-Pyramide, Dschungel/Urwald, Ruinen)"]
     AEG["🇪🇬 Ägypten & Nil-Oase<br/>(Pyramiden von Gizeh, Sphinx, Tomb-Raider-Grabkammer)"]
@@ -63,6 +64,7 @@ flowchart TD
     ALPEN <-->|"Autobahn"| TUNNEL
     TUNNEL <-->|"Portal / Schwarzblende"| SCHNEE
     DE <-->|"Fährhafen"| SEE
+    SEE <-->|"Porto Italia"| IT
     SEE <-->|"Ozeanpassage"| USA
     USA <-->|"Schienenbrücken & Canyons"| MEX
     DE <-->|"Flughafen / Interkontinental"| AEG
@@ -98,6 +100,12 @@ flowchart TD
 
 ![Mexiko mit Maya-Stufenpyramide, Dschungel und Kupfer-Canyon](docs/screenshots/mexiko-maya-pyramide.png)
 
+### 6. Italien-Insel & Formel-1-Rennstrecke
+* **Mitten im Atlantik:** Genau zwischen Deutschland und Amerika liegt die nach Kinderzeichnung geformte Italien-Insel samt Fährhafen *„Porto Italia“*, Boxengasse und sanft einblendender *„Volare“*-Musik beim Betreten der Küste.
+* **Formel-1-Rundkurs & Highlights:** Geschlossene Rennstrecke mit Start/Ziel-Brücke, 5 Startampel-Lichtern, Kiesbetten und Randsteinen – umgeben von **Kolosseum** (mit begehbaren Toren), **Südtirol** (Drei Zinnen, Almhütte, Apfelplantage, Weinberge, Seilbahn), **Schiefem Turm von Pisa**, **Venedig**, **Vesuv**, **Amalfiküste**, **Trevi-Brunnen** und **Gelateria**.
+
+![Italien-Insel mit geschlossener Formel-1-Rennstrecke, Kolosseum, Drei Zinnen und Venedig](docs/screenshots/italien-insel.png)
+
 ---
 
 ## Fahrzeuge, Züge, Flugzeuge, Schiffe & Avatare
@@ -125,7 +133,13 @@ flowchart TD
 
 ![Autofähre Mein Schiff mit verladener G-Klasse auf hoher See](docs/screenshots/schiff-faehre-autotransport.png)
 
-### 5. Lara Croft Avatar
+### 5. Mercedes-AMG F1 #12 (Kimi Antonelli) & KI-Renngegner
+* **Originalgetreues F1-Detailmodell:** Silber/Schwarz/Petronas-Türkis mit Startnummer `12`, italienischer Trikolore, `"ANTONELLI"` am Halo, beweglicher Active-Aero-Heckflügelklappe beim Überhol-Boost (`[Shift]`), glühenden Bremsscheiben und farbigen Reifenringen (`Soft` rot / `Medium` gelb / `Hard` weiß).
+* **Lara mit Rennhelm & 3 KI-Gegner:** Lara Croft steigt per `[0]` oder `[Enter]` mit Rennhelm ins Cockpit und fährt im Uhrzeigersinn gegen drei KI-Gegner (Ferrari #16, McLaren #4, Aston Martin #14) – inklusive Startampel (`[R]`), 3 Sektorzeiten, 8-Gang-Schaltung, V6-Hybrid-Sound und 2,5s-Boxenstopp mit animierter Boxencrew.
+
+![Kimi Antonellis Mercedes F1 #12 mit Lara Croft im Helm vor Start/Arrivo und Boxengasse](docs/screenshots/italien-f1-antonelli.png)
+
+### 6. Lara Croft Avatar
 * **Freie Fortbewegung:** Flüssige 3rd-Person-Steuerung zu Fuß: Gehen, Sprinten, Springen und Klettern.
 * **Interaktion:** Fackel mit dynamischem Flammenschein tragen, Geheimknöpfe aktivieren, Fahrzeuge besteigen und Blumenkörbchen tragen.
 
@@ -145,8 +159,12 @@ flowchart TD
 | `[7]` | **Helikopter / Vogelperspektive** – Freie Übersicht über die Modellbahnplatte |
 | `[8]` | **Mercedes G-Klassen** – Cockpit & Steuer des Geländewagens |
 | `[9]` | **Lara Croft (Ägypten)** – Vor den Toren der Pyramide |
+| `[0]` | **Mercedes F1 #12 Antonelli** – Formel-1-Cockpit & Rennen auf der Italien-Insel |
 
 ### Fahrzeug- & Bewegungssteuerung
+* **Mercedes F1 #12 (auf Italien):**
+  * `[W]` / `[↑]` Gas &nbsp;|&nbsp; `[S]` / `[↓]` Bremsen/Rückwärts &nbsp;|&nbsp; `[A]`/`[D]` bzw. `[←]`/`[→]` Lenken &nbsp;|&nbsp; `[Shift]` Überhol-Boost &nbsp;|&nbsp; `[C]` Kamera (Verfolger / T-Cam / Cockpit)
+  * `[G]` Automatik/Manuell &nbsp;|&nbsp; `[Q]` / `[E]` Gänge 1–8 &nbsp;|&nbsp; `[X]` Reifenwahl für Boxenstopp &nbsp;|&nbsp; `[R]` Rennstart mit Startampel &nbsp;|&nbsp; `[Enter]` Aussteigen (neben dem Auto auf Italien)
 * **Mercedes G-Klasse:**
   * `[W]` / `[↑]` Gas geben &nbsp;|&nbsp; `[S]` / `[↓]` Bremsen & Rückwärts &nbsp;|&nbsp; `[A]`/`[D]` bzw. `[←]`/`[→]` Lenken
   * `[G]` Gangwahl (P / R / N / D / S AMG) &nbsp;|&nbsp; `[H]` Hupe &nbsp;|&nbsp; `[C]` Kamera Cockpit/Verfolger &nbsp;|&nbsp; `[V]` Fahrzeug wechseln (Türkis ↔ Weiß)
@@ -262,8 +280,10 @@ Das Repository arbeitet streng nach dem **Spec-First-Prinzip** (dokumentiert in 
 | **[`specs/architecture-lod.yaml`](specs/architecture-lod.yaml)** | Modulare JS-Architektur (< 800 Zeilen), Eventbus, adaptives Performance-LOD |
 | **[`specs/car-cockpit.yaml`](specs/car-cockpit.yaml)** | Mercedes G-Klasse (4MATIC, Gangwahlhebel P/R/N/D/S, Drift, Cockpit-HUD) |
 | **[`specs/damage-sinking.yaml`](specs/damage-sinking.yaml)** | Kollisionsschaden, Wasserlandung, Sinkverhalten und Fahrzeugbergung |
+| **[`specs/f1-racing.yaml`](specs/f1-racing.yaml)** | Mercedes-AMG F1 #12 (Kimi Antonelli), 3 KI-Gegner, Startampel, Boxenstopp & Helm-Einstieg |
 | **[`specs/flight-physics.yaml`](specs/flight-physics.yaml)** | Aerodynamischer Auftrieb, Landeklappen 0-FULL, Stall, ILS Localizer/Glide |
 | **[`specs/grand-canyon-tunnel.yaml`](specs/grand-canyon-tunnel.yaml)** | Canyonschluchten, Colorado River, Schienenviadukte und Tunnelportal |
+| **[`specs/italy-island.yaml`](specs/italy-island.yaml)** | Italien-Insel im Atlantik, Formel-Rennstrecke, Kolosseum, Südtirol, Pisa, Venedig & Volare-Musik |
 | **[`specs/lara-croft.yaml`](specs/lara-croft.yaml)** | 3rd-Person-Steuerung, Klettern, Fackel, 100% waffenfreies Gameplay |
 | **[`specs/mexico-world.yaml`](specs/mexico-world.yaml)** | Maya-Pyramide, Kupfer-Canyon, dichter Dschungel und Azteken-Ruinen |
 | **[`specs/pyramid-chamber.yaml`](specs/pyramid-chamber.yaml)** | Tomb-Raider-Schatzkammer, Skarabäus-Schalter, Steintor, Tempelmusik |
@@ -290,6 +310,12 @@ powershell -ExecutionPolicy Bypass -File .\test_auto.ps1 -Query "vorlandtest=1" 
 
 # 4. G-Klasse Cockpit- & Fahrphysiktest:
 powershell -ExecutionPolicy Bypass -File .\test_auto.ps1 -Query "cam=3" -WaitSeconds 8
+
+# 5. Italien-Insel & Rennstrecken-Test:
+powershell -ExecutionPolicy Bypass -File .\test_auto.ps1 -Query "italientest=1" -OutName "screenshot_italien.png" -WaitSeconds 4
+
+# 6. Formel-1-Physik, Ampel, KI-Gegner & Lara-Einstieg:
+powershell -ExecutionPolicy Bypass -File .\test_auto.ps1 -Query "f1test=1" -OutName "screenshot_f1.png" -WaitSeconds 6
 ```
 
 ---
@@ -301,13 +327,13 @@ powershell -ExecutionPolicy Bypass -File .\test_auto.ps1 -Query "cam=3" -WaitSec
 | **[`welt.html`](welt.html)** | **Haupt-Szene:** Die lebendige 3D-Modellbahn- und Abenteuer-Welt. |
 | **[`README.md`](README.md)** | Dieses Dokument (Projektübersicht, Schnellstart, Steuerung, Architektur). |
 | **[`.agents/rules/eep.md`](.agents/rules/eep.md)** | Verbindliche Entwicklungs- und Architekturregeln für alle KI-Agenten. |
-| **[`validate_specs.ps1`](validate_specs.ps1)** | Automatischer Validierer für alle 14 Spezifikationsdateien unter `specs/`. |
+| **[`validate_specs.ps1`](validate_specs.ps1)** | Automatischer Validierer für alle 16 Spezifikationsdateien unter `specs/`. |
 | **[`test_auto.ps1`](test_auto.ps1)** | Headless-Edge Testrunner mit echtem WebGL, GPU-Logs und Screenshot-Erzeugung. |
 | **[`baukasten.js`](baukasten.js)** | A-Frame Kernkomponenten für Gleise, Züge und Landschaft (eingefroren). |
-| **[`js/core/`](js/core/)** | View- und HUD-Brücken (`alpenvorland-ui`, `schneewelt-ui`, `pyramiden-ui`, `flug-transport-ui`, `perf-lod`). |
-| **[`js/welt/`](js/welt/)** | Reine Domänenlogik (`alpenvorland`, `schneewelt`, `mexiko`, `pyramiden-kammer`, `fahrzeug-transport`, `welt-karte`). |
-| **[`js/physik/`](js/physik/)** | Reine Physik-Engines (`fahrzeug-physik`, `flug-physik`, `kollision`, `schaden`). |
-| **[`specs/`](specs/)** | Formale Spezifikationen (14 Dateien, 72 Specs, 38 Decisions, 27 Tests). |
+| **[`js/core/`](js/core/)** | View- und HUD-Brücken (`f1-ui`, `italien-ui`, `italien-wahrzeichen-ui`, `alpenvorland-ui`, `schneewelt-ui`, `pyramiden-ui`, `flug-transport-ui`, `perf-lod`). |
+| **[`js/welt/`](js/welt/)** | Reine Domänenlogik (`italien`, `rennstrecke`, `alpenvorland`, `schneewelt`, `mexiko`, `pyramiden-kammer`, `fahrzeug-transport`, `welt-karte`). |
+| **[`js/physik/`](js/physik/)** | Reine Physik-Engines (`f1-physik`, `fahrzeug-physik`, `flug-physik`, `kollision`, `schaden`). |
+| **[`specs/`](specs/)** | Formale Spezifikationen (16 Dateien, 92 Specs, 46 Decisions, 33 Tests). |
 | **[`docs/`](docs/)** | Ausführliche Dokumentation ([`specs-decisions-tests.md`](docs/specs-decisions-tests.md)) und Bildmaterial ([`docs/screenshots/`](docs/screenshots/)). |
 | **[`models/`](models/)** | 3D-GLTF-Modelle (Kenney Train Kit, City Kit, Sächsische Schmalspurmodelle). |
 | **[`sounds/`](sounds/)** | Audio-Dateien und Klangeffekte für Lokomotiven, Glocken und Umwelt. |

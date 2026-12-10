@@ -1,0 +1,181 @@
+schema_version: 1
+area: f1-racing
+title: Formel-1-Rennen auf der Italien-Insel – Mercedes #12 (Kimi Antonelli), Lara Croft mit Helm, KI-Gegner und Boxenstopp
+
+specs:
+  - id: s-f1-racing-001
+    title: Mercedes-AMG F1 #12 (Kimi Antonelli) auf der Italien-Insel
+    given:
+      - Die Italien-Insel und die Rennstrecke sind geladen.
+    when: Der Spieler das Mercedes-Formel-1-Fahrzeug in der Boxengasse oder auf der Startaufstellung betrachtet.
+    then:
+      - Das Fahrzeug trägt eine Lackierung in Silber, Schwarz und Petronas-Türkis mit der Startnummer 12, einer italienischen Trikolore auf dem Cockpit sowie dem Schriftzug "ANTONELLI" am Schutzbügel.
+      - Es besitzt einen mehrteiligen Frontflügel, einen Schutzbügel (Halo), profilierte Seitenkästen, einen Heckflügel mit beweglicher Klappe und vier breite Rennreifen mit farbigem Seitenring.
+      - Beim starken Bremsen glühen die Bremsscheiben sichtbar orange; in der Boxengasse blinkt die rote Regenleuchte am Heck.
+    why: Der Sohn hat sich ausdrücklich den Mercedes-Formel-1-Wagen von Kimi Antonelli gewünscht.
+
+  - id: s-f1-racing-002
+    title: Einsteigen und Aussteigen für Lara Croft mit Rennhelm
+    given:
+      - Die 3D-Welt ist aktiv und der Mercedes #12 steht auf der Italien-Insel.
+    when: Der Spieler die Taste [0] drückt, auf den Cockpit-Knopf "[0] F1 #12" klickt oder mit Lara in einem Abstand von höchstens 6 m neben dem Auto [Enter] drückt.
+    then:
+      - Lara Croft nimmt im Cockpit des Mercedes #12 Platz und trägt einen geschlossenen Rennhelm mit Visier.
+      - Die Steuerung und das Cockpit-HUD wechseln in den F1-Rennmodus.
+      - Beim Aussteigen mit [Enter] verlässt Lara das Fahrzeug neben dem Auto auf der Italien-Insel ohne Helm und ohne Rückversetzung nach Deutschland.
+    why: Lara Croft soll wie bei den G-Klassen direkt in den F1-Wagen ein- und aussteigen können.
+
+  - id: s-f1-racing-003
+    title: F1-Fahrphysik mit Abtrieb, 8-Gang-Getriebe und Untergrundwirkung
+    given:
+      - Lara sitzt im Mercedes #12 auf der Rennstrecke.
+    when: Der Spieler mit Pfeiltasten oder WASD beschleunigt, lenkt oder bremst.
+    then:
+      - Mit steigender Geschwindigkeit erhöht der aerodynamische Abtrieb die Kurvenhaftung des Fahrzeugs.
+      - Das 8-Gang-Getriebe (plus Leerlauf und Rückwärtsgang) schaltet automatisch oder manuell per [Q]/[E] und zeigt Drehzahl sowie bis zu 340 km/h auf dem Tacho im Modellmaßstab (~35–45 s pro Runde) an.
+      - Im Kiesbett neben der Strecke sinkt die Haftung deutlich und das Fahrzeug wird stark auf unter 80 km/h abgebremst; Randsteine erzeugen ein spürbares Rattern.
+    why: Das F1-Auto soll sich spürbar dynamischer als normale Straßenfahrzeuge verhalten und trotzdem für Vater und Sohn leicht kontrollierbar bleiben.
+
+  - id: s-f1-racing-004
+    title: Überhol-Boost und bewegliche Heckflügel-Aerodynamik
+    given:
+      - Der Mercedes #12 befindet sich in Vorwärtsfahrt.
+    when: Der Spieler die Umschalttaste [Shift] gedrückt hält, solange die Batterie über 2 Prozent geladen ist.
+    then:
+      - Die obere Klappe des Heckflügels öffnet sich sichtbar nach oben.
+      - Die Höchstgeschwindigkeit steigt von 340 km/h auf bis zu 358 km/h und die Beschleunigung nimmt zu.
+      - Die Boost-Batterieanzeige (0 bis 100 Prozent) entlädt sich beim Nutzen und regeneriert sich beim Rollen und Bremsen.
+    why: Ein kindgerechter Überhol-Boost erhöht die Spannung auf den Geraden.
+
+  - id: s-f1-racing-005
+    title: Startampel und Sektor-/Rundenzeitmessung
+    given:
+      - Der Mercedes #12 befindet sich im F1-Rennmodus auf der Italien-Insel.
+    when: Der Spieler über [R] oder die Schaltfläche "Rennen starten" eine Rennsequenz an der Startaufstellung auslöst.
+    then:
+      - Alle vier Fahrzeuge ordnen sich auf ihren Startplätzen vor der Start-Ziel-Linie im Uhrzeigersinn ein.
+      - An der Startbrücke leuchten fünf rote Ampellichter nacheinander auf und erlöschen gemeinsam mit dem Signal "GO!".
+      - Nach dem Start misst das HUD die aktuelle Rundenzeit, die beste Runde sowie alle drei Sektorzeiten (S1–S3) mit lila (Bestwert gesamt), grüner (persönliche Bestzeit) oder gelber (langsamer) Färbung.
+    why: Startampel und Rundenzeiten vermitteln echtes Formel-1-Renngefühl.
+
+  - id: s-f1-racing-006
+    title: Boxengasse, Tempolimit und Boxenstopp mit Reifenwechsel
+    given:
+      - Der Mercedes #12 biegt in die Boxengasse ein.
+    when: Das Fahrzeug in die Boxengasse einfährt und vor der Mercedes-Garage unterhalb von 3,5 m/s anhält.
+    then:
+      - In der Boxengasse greift automatisch das Tempolimit von 80 km/h und die rote Heckleuchte blinkt.
+      - Im Haltebereich vor der Mercedes-Garage beginnt ein ca. 2,5 Sekunden langer Boxenstopp mit sichtbarer Boxencrew und Countdown-Anzeige.
+      - Nach Ablauf der 2,5 Sekunden wechselt der farbige Reifenring auf die vorgewählte Mischung (Soft rot, Medium gelb, Hard weiß) und der Reifenzustand wird auf 100 Prozent zurückgesetzt.
+    why: Die auf der Zeichnung markierte BOX soll ein echtes Spiel-Highlight sein.
+
+  - id: s-f1-racing-007
+    title: Drei Computer-Gegner und Live-Platzierung
+    given:
+      - Die Rennstrecke auf der Italien-Insel ist aktiv.
+    when: Der Rennbetrieb läuft oder gestartet wird.
+    then:
+      - Drei computergesteuerte F1-Gegner (Ferrari #16 in Rot, McLaren #4 in Papaya-Orange und Aston Martin #14 in Smaragdgrün) fahren eigenständig im Uhrzeigersinn über den Rundkurs.
+      - Vor engen Kurven, den S-Kurven und der Haarnadel bremsen die Computer-Gegner selbstständig ab und halten Überholabstand zu vorausfahrenden Wagen.
+      - Das HUD zeigt fortlaufend die aktuelle Platzierung von P1/4 bis P4/4 auf Basis von gefahrener Rundenzahl und Streckenposition.
+    why: Gemeinsame Zweikämpfe gegen bekannte F1-Teams machen die Strecke lebendig.
+
+  - id: s-f1-racing-008
+    title: Drei F1-Kameras und V6-Hybrid-Motorklang
+    given:
+      - Der Spieler befindet sich im F1-Rennmodus.
+    when: Der Spieler die Taste [C] drückt oder zwischen den Kameras wechselt und den Wagen fährt.
+    then:
+      - Die Kamera wechselt zyklisch zwischen Verfolgerkamera, T-Cam über dem Überrollbügel und der Cockpit-Perspektive hinter dem Halo.
+      - In der Cockpit-Perspektive werden Laras Kopf und Helm ausgeblendet, sodass das Lenkrad-Display und die Strecke freie Sicht haben.
+      - Die Tonausgabe erzeugt einen drehzahlabhängigen Motorklang, der beim Stummschalten mit [M] verstummt.
+    why: Verschiedene Kamerablickwinkel und passender Motorsound runden das Cockpit-Erlebnis ab.
+
+decisions:
+  - id: d-f1-racing-001
+    title: Modellmaßstab und Tempo-Umrechnung für kontrollierbare Rundenzeiten
+    status: accepted
+    specs: [s-f1-racing-003, s-f1-racing-004]
+    decision: Die Anzeige im Tacho skaliert Weltgeschwindigkeit mit dem Faktor 16.5 km/h pro 1 m/s (340 km/h entsprechen ca. 20.6 m/s in der 3D-Welt). Damit dauert eine Umrundung der ca. 430 m langen Strecke spielbare 35 bis 45 Sekunden.
+    why: Reale 94 m/s wären auf einem 170 m breiten Inselmodellbahn-Brett innerhalb einer Sekunde überfahren und unsteuerbar.
+
+  - id: d-f1-racing-002
+    title: Dedizierter Kameramodus 10 ohne Eingriff in EEP.autos
+    status: accepted
+    specs: [s-f1-racing-002, s-f1-racing-008]
+    decision: Das F1-Cockpit erhält einen eigenen Kameramodus 10 und registriert keine Einträge im bestehenden Straßenfahrzeug-Array window.EEP.autos. Beim Wechsel in Modus 10 übernimmt die F1-Ansicht die Kamera; beim Aussteigen stellt ein Wrapper um die Kameraführung den Modus 1 auf der Insel ohne Rückteleport nach Deutschland wieder her.
+    why: Die Architekturprüfung (archtest) verlangt exakt zwei Straßenfahrzeuge im Bestand; zudem vermeidet Modus 10 Änderungen am eingefrorenen Kern.
+
+  - id: d-f1-racing-003
+    title: Trennung von reiner F1-Physik und 3D-Cockpit-Ansicht
+    status: accepted
+    specs: [s-f1-racing-001, s-f1-racing-003, s-f1-racing-006, s-f1-racing-007]
+    decision: js/physik/f1-physik.js berechnet ohne DOM-, Three.js- oder A-Frame-Abhängigkeiten alle Fahrzeugkräfte, Gangwechsel, Abtrieb, Boost, Reifenverschleiß, Boxenstopps, KI-Linienwahl und Platzierungen. js/core/f1-ui.js kümmert sich ausschließlich um 3D-Geometrien, Boxencrew, HUD, Eingaben, Kameras und WebAudio.
+    why: Einhaltung der Modulgrenze unter 800 Zeilen und headless Testbarkeit der Physik.
+
+  - id: d-f1-racing-004
+    title: Capture-Tastaturbehandlung für Boost, Enter und F1-Schnellwahl
+    status: accepted
+    specs: [s-f1-racing-002, s-f1-racing-004, s-f1-racing-005]
+    decision: Die F1-Tastatursteuerung lauscht in der Capture-Phase auf dem window-Objekt und fängt im F1-Modus [Shift] sowie [Enter] vor den allgemeinen Kamera- und Einstiegs-Listenern ab. Taste [0] aktiviert jederzeit den Einstieg in den F1-Wagen #12.
+    why: Verhindert, dass globale Umschalt- oder Enter-Handler beim Boost-Drücken die Kamera drehen oder beim Aussteigen fehlerhaft springen.
+
+tests:
+  - id: t-f1-racing-001
+    title: F1-Fahrphysik, Kiesbett, Überhol-Boost und Boxenstopp prüfen
+    specs: [s-f1-racing-003, s-f1-racing-004, s-f1-racing-006]
+    suites: [smoke, regression]
+    areas: [f1-racing]
+    risk: high
+    requires: [local-http-server, headless-edge-webgl]
+    preconditions:
+      - welt.html ist mit dem Parameter f1test=1 geladen.
+    steps:
+      - action: Eine Gasphase für den Mercedes #12 auf Asphalt (ohne und mit Boost) sowie auf Kiesbett simulieren.
+        expected:
+          - Auf Asphalt erreicht der Wagen deutlich über 250 km/h.
+          - Mit aktiviertem Boost steigt die Anzeige der offenen Heckflügelklappe und die Batterie sinkt unter 100 Prozent.
+          - Im Kiesbett fällt die Geschwindigkeit durch hohen Rollwiderstand stark ab und bleibt unter 90 km/h.
+      - action: Den Mercedes #12 auf der Boxenstopp-Position zum Stehen bringen und 2,6 Sekunden ablaufen lassen (Vorwahl Medium-Reifen).
+        expected:
+          - Nach dem Stopp wechselt die Reifenmischung auf Medium und der Reifenzustand steht bei 100 Prozent.
+    cleanup: []
+
+  - id: t-f1-racing-002
+    title: Startampel, Rundenmessung und drei KI-Gegner prüfen
+    specs: [s-f1-racing-005, s-f1-racing-007]
+    suites: [regression]
+    areas: [f1-racing]
+    risk: high
+    requires: [local-http-server, headless-edge-webgl]
+    preconditions:
+      - welt.html ist mit dem Parameter f1test=1 geladen.
+    steps:
+      - action: Die Startampel-Sequenz auslösen und über 5 Sekunden fortschalten.
+        expected:
+          - Alle fünf roten Ampellichter erscheinen nacheinander und erlöschen danach beim Übergang in die Startphase.
+      - action: Die drei KI-Gegner (Ferrari #16, McLaren #4, Aston Martin #14) über einen Umlauf simulieren.
+        expected:
+          - Alle drei Computer-Gegner bewegen sich selbstständig im Uhrzeigersinn entlang der Strecke.
+          - Bei Überfahrt über Start-Ziel steigt die Rundenzahl mindestens auf 1 und Sektorzeiten werden erfasst.
+          - Alle Fahrzeuge erhalten gültige Platzierungen von 1 bis 4.
+    cleanup: []
+
+  - id: t-f1-racing-003
+    title: Einstieg, Helm-Darstellung und Ausstieg von Lara auf der Insel prüfen
+    specs: [s-f1-racing-001, s-f1-racing-002, s-f1-racing-008]
+    suites: [regression]
+    areas: [f1-racing]
+    risk: high
+    requires: [local-http-server, headless-edge-webgl]
+    preconditions:
+      - welt.html ist mit dem Parameter f1test=1 geladen.
+    steps:
+      - action: Lara über die F1-Einstiegsfunktion in den Mercedes #12 setzen und anschließend in die Verfolger- sowie Cockpit-Kamera schalten.
+        expected:
+          - Im F1-Modus trägt Lara den Rennhelm; in der Verfolgerkamera ist der Helm sichtbar, in der Cockpit-Kamera ausgeblendet.
+          - Es verbleiben exakt zwei Straßenfahrzeuge im Bestand der Welt.
+      - action: Das Aussteigen aus dem F1-Wagen auslösen.
+        expected:
+          - Lara steht unmittelbar neben dem F1-Wagen innerhalb der Koordinaten der Italien-Insel und wird nicht nach Deutschland versetzt.
+    cleanup: []

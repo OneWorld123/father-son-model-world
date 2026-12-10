@@ -1,0 +1,244 @@
+schema_version: 1
+area: italy-island
+title: Italien-Insel im Atlantik mit Rennstrecke, Hafen, Kolosseum, Südtirol und italienischen Wahrzeichen
+
+specs:
+  - id: s-italy-island-001
+    title: Lage und Küstenform der Italien-Insel zwischen Europa und Amerika
+    given:
+      - Die Weltansicht ist geöffnet.
+    when: Der Spieler über den Atlantik zwischen Europa und Amerika blickt oder fliegt.
+    then:
+      - Genau in der Mitte zwischen der europäischen Küste (X = -218) und der amerikanischen Küste (X = +223) liegt nördlich der Atlantik-Fährlinie eine grüne Insel mit der Beschriftung "ITALIA".
+      - Die Insel erstreckt sich etwa von X = -85 bis X = +86 und von Z = -225 bis Z = -78 und ist rundherum von einem Sandstrand und Meer umgeben.
+      - Die Küstenlinie folgt der Kinderzeichnung mit einer großen Ausbuchtung im Westen und einem Zipfel im Südosten.
+      - Die Insel überschneidet sich weder mit Europa, Amerika, Afrika noch mit den kleinen Atlantik-Inseln.
+    why: Die neue Italien-Insel soll als eigenständiges Reiseziel mitten im Atlantik nach der Zeichnung des Sohnes erreichbar sein.
+
+  - id: s-italy-island-002
+    title: Begehbarer und befahrbarer Inselboden
+    given:
+      - Lara Croft oder eine G-Klasse befindet sich auf der Italien-Insel.
+    when: Die Spielfigur oder das Fahrzeug sich über die Insel bewegt.
+    then:
+      - Wiesen, Strand, Plätze und Straßen tragen die Figur bzw. das Fahrzeug auf einer stetigen Bodenhöhe ohne Durchfallen ins Meer.
+      - Außerhalb der Küstenlinie meldet die Weltabfrage wieder Wasser.
+      - Berge in Südtirol und der Vesuv sind als ansteigendes Felsgelände spürbar.
+    why: Die Insel muss sich wie die übrigen Kontinente zu Fuß und mit Fahrzeugen erkunden lassen.
+
+  - id: s-italy-island-003
+    title: Geschlossene Formel-Rennstrecke nach der Zeichnung
+    given:
+      - Die Italien-Insel ist geladen.
+    when: Der Spieler die Rennstrecke von oben betrachtet oder befährt.
+    then:
+      - Eine geschlossene, etwa 10 m breite Asphalt-Rennstrecke umrundet das Inselinnere mit einer Länge zwischen 380 m und 520 m.
+      - Auf der Westseite verläuft ein langer, schneller Bogen; im Nordosten folgen enge S-Kurven und eine Haarnadel.
+      - Die offizielle Fahrtrichtung ist im Uhrzeigersinn (von oben gesehen) und durch Richtungspfeile am Streckenrand markiert.
+      - Kurven sind mit rot-weißen Randsteinen eingefasst, außen liegen Kiesbetten und Reifenstapel.
+    why: Die Rennstrecke ist das zentrale Element der Kinderzeichnung.
+
+  - id: s-italy-island-004
+    title: Start-Ziel-Gerade mit Startampel und Tribüne
+    given:
+      - Der Spieler befindet sich an der südlichen Geraden der Rennstrecke.
+    when: Der Spieler die Start-Ziel-Linie erreicht.
+    then:
+      - Auf der Strecke ist eine schwarz-weiß karierte Start-Ziel-Linie mit Startaufstellungs-Markierungen sichtbar.
+      - Über der Linie spannt sich eine Brücke mit fünf Startampel-Lichtern und der Aufschrift "START / ARRIVO".
+      - Nördlich der Geraden steht eine überdachte Haupttribüne mit Zuschauern in Grün, Weiß und Rot.
+    why: Die Zielflagge mit "Start-Ende" auf der Zeichnung markiert diesen Ort.
+
+  - id: s-italy-island-005
+    title: Boxengasse mit Garagen
+    given:
+      - Der Spieler befindet sich an der Start-Ziel-Geraden.
+    when: Der Spieler in Richtung Süden auf die Boxenanlage blickt.
+    then:
+      - Parallel zur Start-Ziel-Geraden verläuft eine eigene Boxengasse mit Ein- und Ausfahrt zur Rennstrecke.
+      - An der Boxengasse stehen mindestens drei Garagen, darunter eine silber-türkise Mercedes-Garage mit der Startnummer 12.
+      - Am Boden der Boxengasse ist das Tempolimit "80" markiert.
+    why: Die "BOX" ist auf der Zeichnung ausdrücklich unter der Start-Ziel-Geraden eingetragen.
+
+  - id: s-italy-island-006
+    title: Hafen mit Fährverbindung
+    given:
+      - Lara Croft oder eine G-Klasse befindet sich auf einer Atlantik-Fähre.
+    when: Die Fähre die Italien-Insel ansteuert.
+    then:
+      - An der Südküste der Insel ragt eine Hafenmole mit der Beschriftung "PORTO ITALIA" ins Meer.
+      - Eine Fähre pendelt zwischen der europäischen Küste, dem Hafen der Insel und der amerikanischen Küste.
+      - Vom Hafen führt eine Straße zum Fahrerlager hinter der Boxengasse.
+    why: Der Pfeil von unten auf der Zeichnung kennzeichnet die Zufahrt vom Meer.
+
+  - id: s-italy-island-007
+    title: Kolosseum im Innenfeld
+    given:
+      - Lara Croft befindet sich im Innenfeld der Rennstrecke.
+    when: Lara auf das Kolosseum zugeht.
+    then:
+      - Ein ovales, sandfarbenes Amphitheater mit drei übereinanderliegenden Bogenreihen und teilweise eingestürztem Außenring steht im Innenfeld.
+      - Durch zwei Torbögen kann Lara die Arena betreten; die Außenmauern sind feste Hindernisse.
+    why: Das Kolosseum ist das bekannteste Wahrzeichen Italiens und war ausdrücklich gewünscht.
+
+  - id: s-italy-island-008
+    title: Südtirol mit Dolomiten im Westen
+    given:
+      - Der Spieler blickt auf die westliche Ausbuchtung der Insel.
+    when: Der Spieler Südtirol erkundet.
+    then:
+      - Schneebedeckte, schroffe Dolomitengipfel mit den drei markanten Felstürmen der Drei Zinnen erheben sich mindestens 18 m hoch.
+      - Am Fuß der Berge stehen eine Almhütte mit Holzbalkon, eine Apfelplantage mit roten Äpfeln und Weinreben.
+      - Eine kleine Seilbahn mit sich bewegender Gondel führt einen Hang hinauf.
+    why: Südtirol war als eigener Bereich auf der Insel gewünscht.
+
+  - id: s-italy-island-009
+    title: Weitere italienische Wahrzeichen
+    given:
+      - Die Italien-Insel ist geladen.
+    when: Der Spieler die Insel umrundet.
+    then:
+      - Im Innenfeld steht der weiße Schiefe Turm von Pisa mit sichtbarer Neigung von etwa 4 Grad.
+      - Im Südosten liegt Venedig mit Kanälen, schaukelnden Gondeln, einer Bogenbrücke und einem rotbraunen Glockenturm.
+      - Im Nordosten raucht der Vesuv mit einer leichten Rauchfahne ohne Ausbruch.
+      - An der Ostküste stehen bunte Häuser der Amalfiküste am Hang mit Zitronenbäumen und Sonnenschirmen.
+      - Im Innenfeld sprudelt ein Trevi-Brunnen neben einer Eisdiele mit bunten Gelato-Kugeln.
+    why: Die Insel soll typische italienische Highlights kindgerecht zeigen.
+
+  - id: s-italy-island-010
+    title: Schnellreise zur Italien-Insel
+    given:
+      - Das Schnellreise-Menü der G-Klasse ist sichtbar.
+    when: Der Spieler die Schaltfläche "🇮🇹 Italien" auswählt.
+    then:
+      - Die G-Klasse und Lara Croft werden ins Fahrerlager neben der Mercedes-Garage versetzt.
+      - Die Kamera blickt auf die Boxengasse und die Start-Ziel-Geraden.
+    why: Schneller Zugang zur Insel ohne lange Fährfahrt.
+
+  - id: s-italy-island-011
+    title: Italienische Musik beim Betreten der Insel
+    given:
+      - Ton ist eingeschaltet.
+      - Die Spielfigur, das Fahrzeug oder die Kamera befindet sich außerhalb der Insel.
+    when: Der Spieler die Küstenlinie der Italien-Insel überquert.
+    then:
+      - Das Lied "Volare (Nel blu dipinto di blu)" von Domenico Modugno wird innerhalb von etwa 3 Sekunden sanft eingeblendet.
+    why: Italienische Musik schafft Urlaubsstimmung auf der Insel.
+
+  - id: s-italy-island-012
+    title: Ausblenden und Fortsetzen der Inselmusik
+    given:
+      - Die Inselmusik läuft.
+    when: Der Spieler die Insel verlässt.
+    then:
+      - Die Musik wird innerhalb von etwa 3 Sekunden ausgeblendet und pausiert.
+      - Beim erneuten Betreten setzt das Lied an der pausierten Stelle wieder ein.
+    why: Die Musik soll nur auf der Insel spielen und nicht jedes Mal von vorn beginnen.
+
+decisions:
+  - id: d-italy-island-001
+    title: Koordinatenraum und Küstenpolygon
+    status: accepted
+    specs: [s-italy-island-001, s-italy-island-002]
+    decision: Die Insel wird als geschlossenes Küstenpolygon im Bereich X = -85 bis +86, Z = -225 bis -78 definiert. Punkt-im-Polygon entscheidet über Land/Wasser; ein 4 m breites Band entlang der Küste ist Sand.
+    why: Ein Polygon bildet die freie Kinderzeichnung genauer ab als Rechtecke oder Ellipsen und bleibt headless berechenbar.
+    how:
+      - "Mittelpunkt X = 0 genau zwischen den Kontinentküsten, nördlich der Fährlinie Z = -42."
+      - "Bodenhöhe Wiese 0.30 m, Strand 0.22 m, Berge über Kegelfunktionen (Dolomiten bis 30 m, Vesuv 22 m)."
+      - "Zone 'kontinent-italien' mit hoeheFn wird in EEP.welt registriert; Prioritäten liegen über dem Weltmeer."
+
+  - id: d-italy-island-002
+    title: Rennstrecke als geschlossener Catmull-Rom-Spline in reiner Logik
+    status: accepted
+    specs: [s-italy-island-003, s-italy-island-004, s-italy-island-005]
+    decision: Die Mittellinie der Rennstrecke wird aus 18 Stützpunkten nach der Zeichnung als geschlossener zentripetaler Catmull-Rom-Spline im Logikmodul abgetastet (ca. 1 m Schrittweite) und liefert Bogenlänge, Tangente, Krümmung und Querabstand. Die 3D-Ansicht erzeugt Asphaltband, Randsteine und Kiesbetten aus genau diesen Abtastpunkten.
+    why: Eine gemeinsame Streckendefinition garantiert, dass Physik, Rundenzeit, KI-Gegner und Darstellung exakt übereinstimmen.
+    how:
+      - "Streckenbreite 10 m; Randsteine bis 6.2 m Querabstand; Kies bis 13 m; danach Gras."
+      - "Start-Ziel-Linie bei Bogenlänge 0 auf der Südgeraden, Fahrtrichtung im Uhrzeigersinn."
+      - "Boxengasse als eigener Polylinienzug parallel zur Südgeraden, Tempolimit 80 km/h."
+
+  - id: d-italy-island-003
+    title: Musik-Fade über die bestehende YouTube-Einbettung
+    status: accepted
+    specs: [s-italy-island-011, s-italy-island-012]
+    decision: Die Inselmusik nutzt wie Pyramide und Schneewelt einen versteckten YouTube-Player (Video 6jWsIpAbo-8) mit Lautstärke-Rampe über 3 s und Pause statt Stopp beim Verlassen.
+    why: Einheitliches Verhalten wie in den anderen Welten und Fortsetzen an der pausierten Stelle.
+
+  - id: d-italy-island-004
+    title: Trennung von Domänenlogik und 3D-Darstellung
+    status: accepted
+    specs: [s-italy-island-001, s-italy-island-002, s-italy-island-003, s-italy-island-007, s-italy-island-008, s-italy-island-009]
+    decision: js/welt/italien.js (Insel) und js/welt/rennstrecke.js (Strecke) enthalten nur Daten und Mathematik ohne AFRAME, THREE oder document. js/core/italien-ui.js baut Gelände, Strecke, Boxen und Hafen; js/core/italien-wahrzeichen-ui.js baut die Wahrzeichen.
+    why: Architekturregel s-architecture-lod-001 (Dateien unter 800 Zeilen, headless testbare Logik).
+
+tests:
+  - id: t-italy-island-001
+    title: Lage, Küste und Bodenhöhen der Italien-Insel prüfen
+    specs: [s-italy-island-001, s-italy-island-002]
+    suites: [smoke, regression]
+    areas: [italy-island]
+    risk: high
+    requires: [local-http-server, headless-edge-webgl]
+    preconditions:
+      - welt.html ist mit dem Parameter italientest=1 geladen.
+    steps:
+      - action: Die Weltabfrage am Inselmittelpunkt (X = 0, Z = -150) und auf offenem Meer (X = 0, Z = -240 und X = 0, Z = -60) ausführen.
+        expected:
+          - Am Inselmittelpunkt wird Land mit einer Bodenhöhe zwischen 0.2 m und 0.5 m gemeldet.
+          - Bei Z = -240 und Z = -60 wird Wasser gemeldet.
+      - action: Die Bodenhöhe am Dolomitengipfel und am Vesuv abfragen.
+        expected:
+          - Der höchste Dolomitengipfel ist mindestens 18 m hoch.
+          - Der Vesuv ist mindestens 15 m hoch.
+      - action: Prüfen, ob die Inselzone mit Europa (X <= -218) oder Amerika (X >= 223) überlappt.
+        expected:
+          - Kein Punkt der Insel liegt westlich von X = -100 oder östlich von X = +100.
+    cleanup: []
+
+  - id: t-italy-island-002
+    title: Rennstreckengeometrie, Start-Ziel und Boxengasse prüfen
+    specs: [s-italy-island-003, s-italy-island-004, s-italy-island-005]
+    suites: [regression]
+    areas: [italy-island]
+    risk: high
+    requires: [local-http-server, headless-edge-webgl]
+    preconditions:
+      - welt.html ist mit dem Parameter italientest=1 geladen.
+    steps:
+      - action: Die Länge und Geschlossenheit der Strecken-Mittellinie auswerten.
+        expected:
+          - Die Länge liegt zwischen 380 m und 520 m.
+          - Der Abstand zwischen letztem und erstem Abtastpunkt ist kleiner als 2 m.
+      - action: Den Umlaufsinn der Mittellinie (vorzeichenbehaftete Fläche) berechnen.
+        expected:
+          - Die Strecke wird von oben gesehen im Uhrzeigersinn befahren.
+      - action: Den Untergrund auf der Mittellinie, 8 m und 20 m seitlich daneben abfragen.
+        expected:
+          - Auf der Mittellinie wird Asphalt gemeldet, bei 8 m Kies, bei 20 m Gras.
+      - action: Alle Abtastpunkte der Strecke gegen die Küstenlinie prüfen.
+        expected:
+          - Jeder Punkt der Strecke liegt mindestens 6 m innerhalb der Küste.
+    cleanup: []
+
+  - id: t-italy-island-003
+    title: Wahrzeichen, Hafen und Schnellreise prüfen
+    specs: [s-italy-island-006, s-italy-island-007, s-italy-island-008, s-italy-island-009, s-italy-island-010]
+    suites: [regression]
+    areas: [italy-island]
+    risk: medium
+    requires: [local-http-server, headless-edge-webgl]
+    preconditions:
+      - welt.html ist mit dem Parameter italientest=1 geladen.
+    steps:
+      - action: Die Liste der gebauten Wahrzeichen auslesen.
+        expected:
+          - Kolosseum, Drei Zinnen, Almhütte, Pisa, Venedig, Vesuv, Amalfi und Trevi-Brunnen sind vorhanden.
+          - Kein Wahrzeichen liegt auf der Fahrbahn (Querabstand zur Mittellinie größer als 8 m).
+      - action: Die Kollision am Kolosseum-Außenring und am Tor prüfen.
+        expected:
+          - Am Außenring wird ein Hindernis gemeldet, im Torbogen nicht.
+      - action: Die Schaltfläche "🇮🇹 Italien" auslösen.
+        expected:
+          - Die G-Klasse steht im Fahrerlager auf der Insel.
+    cleanup: []

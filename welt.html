@@ -28,10 +28,13 @@
   <script src="js/welt/schneewelt.js"></script>
   <script src="js/welt/grand-canyon-tunnel.js"></script>
   <script src="js/welt/mexiko.js"></script>
+  <script src="js/welt/rennstrecke.js"></script>
+  <script src="js/welt/italien.js"></script>
   <script src="js/physik/kollision.js"></script>
   <script src="js/physik/fahrzeug-physik.js"></script>
   <script src="js/physik/flug-physik.js"></script>
   <script src="js/physik/schaden.js"></script>
+  <script src="js/physik/f1-physik.js"></script>
   <script src="baukasten.js"></script>
   <script src="js/core/flug-transport-ui.js"></script>
   <script src="js/core/pyramiden-ui.js"></script>
@@ -39,6 +42,9 @@
   <script src="js/core/schneewelt-ui.js"></script>
   <script src="js/core/grand-canyon-tunnel-ui.js"></script>
   <script src="js/core/mexiko-ui.js"></script>
+  <script src="js/core/italien-wahrzeichen-ui.js"></script>
+  <script src="js/core/italien-ui.js"></script>
+  <script src="js/core/f1-ui.js"></script>
 </head>
 <body style="margin: 0; overflow: hidden; background: #000;">
 
@@ -76,6 +82,12 @@
 
     <a-cylinder color="#fde047" radius="6.0" height="0.7" scale="0.7 1 1.4" position="152 0.15 44" shadow="receive: true"></a-cylinder>
     <a-cylinder color="#fde047" radius="5.0" height="0.7" scale="0.7 1 1.3" position="168 0.15 62" shadow="receive: true"></a-cylinder>
+
+    <!-- INSEL ITALIEN (Mitte Atlantik: X -85..+86, Z -225..-78) -->
+    <a-entity id="italien-welt"></a-entity>
+    <a-entity id="italien-f1-welt"></a-entity>
+    <a-text value="ITALIA" color="#fef08a" width="70" align="center" position="0 24 -158"></a-text>
+    <a-text value="ITALIA" color="#fef08a" width="70" align="center" position="0 24 -158" rotation="0 180 0"></a-text>
 
     <!-- Ozean-Schiff 1 (Oben im Ozean) -->
     <a-entity ki-faehre="tempo: 1.0; von: -185 0.35 -42; nach: 165 0.35 -42">
