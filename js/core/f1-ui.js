@@ -47,25 +47,17 @@
   }
 
   function erzeugeTextSchild(text, bg, fg, w, h) {
-    var c = document.createElement('canvas');
-    c.width = 256;
-    c.height = 64;
+    var c = document.createElement('canvas'); c.width = 256; c.height = 64;
     var ctx = c.getContext('2d');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, 256, 64);
-    ctx.fillStyle = fg;
-    ctx.font = 'bold 34px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(text, 128, 34);
-    var tex = new THREE.CanvasTexture(c);
-    return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide }));
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, 256, 64);
+    ctx.fillStyle = fg; ctx.font = 'bold 34px sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 128, 34);
+    return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), side: THREE.DoubleSide }));
   }
 
   function formatZeit(sek) {
     if (typeof sek !== 'number' || !isFinite(sek)) return '--.--';
-    var m = Math.floor(sek / 60);
-    var rest = sek - m * 60;
+    var m = Math.floor(sek / 60), rest = sek - m * 60;
     var sStr = rest < 10 ? ('0' + rest.toFixed(2)) : rest.toFixed(2);
     return m > 0 ? (m + ':' + sStr) : (sStr + 's');
   }
@@ -159,20 +151,14 @@
 
     // 4 breite Slick-Räder mit Bremsscheibe & farbigem Reifenring
     var radCoords = [
-      { x: -0.84, z: -1.35, b: 0.32, vorn: true },
-      { x:  0.84, z: -1.35, b: 0.32, vorn: true },
-      { x: -0.88, z:  1.35, b: 0.38, vorn: false },
-      { x:  0.88, z:  1.35, b: 0.38, vorn: false }
+      { x: -0.84, z: -1.35, b: 0.32 }, { x: 0.84, z: -1.35, b: 0.32 },
+      { x: -0.88, z:  1.35, b: 0.38 }, { x: 0.88, z:  1.35, b: 0.38 }
     ];
-    var radPivots = [];
-    var radMeshes = [];
+    var radPivots = [], radMeshes = [];
     for (var r = 0; r < radCoords.length; r++) {
       var rc = radCoords[r];
-      // Querlenker-Strebe
       addM(root, new THREE.BoxGeometry(Math.abs(rc.x) * 0.72, 0.04, 0.12), mZweit, rc.x * 0.55, 0.28, rc.z);
-
-      var piv = new THREE.Group();
-      piv.position.set(rc.x, 0.34, rc.z);
+      var piv = new THREE.Group(); piv.position.set(rc.x, 0.34, rc.z);
       var wheel = new THREE.Group();
       addM(wheel, new THREE.CylinderGeometry(0.34, 0.34, rc.b, 16), mGummi, 0, 0, 0, 0, 0, Math.PI * 0.5).castShadow = true;
       addM(wheel, new THREE.CylinderGeometry(0.20, 0.20, rc.b + 0.02, 12), mFelge, 0, 0, 0, 0, 0, Math.PI * 0.5);
@@ -180,21 +166,10 @@
       addM(wheel, new THREE.TorusGeometry(0.245, 0.036, 8, 18), mReifenRing, -rc.b * 0.5 - 0.012, 0, 0, 0, Math.PI * 0.5, 0);
       addM(wheel, new THREE.TorusGeometry(0.342, 0.022, 6, 18), mReifenRing, 0, 0, 0, 0, Math.PI * 0.5, 0);
       addM(wheel, new THREE.CylinderGeometry(0.16, 0.16, 0.08, 10), mBrems, rc.x > 0 ? -rc.b * 0.38 : rc.b * 0.38, 0, 0, 0, 0, Math.PI * 0.5);
-      piv.add(wheel);
-      root.add(piv);
-      radPivots.push(piv);
-      radMeshes.push(wheel);
+      piv.add(wheel); root.add(piv); radPivots.push(piv); radMeshes.push(wheel);
     }
 
-    return {
-      root: root,
-      flapPivot: flapPivot,
-      radPivots: radPivots,
-      radMeshes: radMeshes,
-      reifenRingMat: mReifenRing,
-      bremsMat: mBrems,
-      regenMat: mRegen
-    };
+    return { root: root, flapPivot: flapPivot, radPivots: radPivots, radMeshes: radMeshes, reifenRingMat: mReifenRing, bremsMat: mBrems, regenMat: mRegen };
   }
 
   // --------------------------------------------------------------------------
@@ -368,15 +343,9 @@
     if (!EEP.rennstrecke || !EEP.f1Physik) return;
     var slots = EEP.rennstrecke.startaufstellung();
     for (var i = 0; i < f1State.autos.length && i < slots.length; i++) {
-      var a = f1State.autos[i];
-      var sl = slots[i];
-      a.x = sl.x;
-      a.z = sl.z;
-      a.yaw = sl.yaw;
-      a.s = sl.s;
-      a.v = 0;
-      a.kmh = 0;
-      a.boxenstoppAktiv = false;
+      var a = f1State.autos[i], sl = slots[i];
+      a.x = sl.x; a.z = sl.z; a.yaw = sl.yaw; a.s = sl.s;
+      a.v = 0; a.kmh = 0; a.boxenstoppAktiv = false;
       a.rundenZustand = EEP.rennstrecke.erzeugeRundenZustand();
     }
     f1State.globaleBesteSektoren = [null, null, null];
@@ -409,22 +378,12 @@
     if (!AC) return;
     try {
       au.ctx = new AC();
-      au.osc = au.ctx.createOscillator();
-      au.osc2 = au.ctx.createOscillator();
-      au.osc.type = 'sawtooth';
-      au.osc2.type = 'triangle';
-      var filt = au.ctx.createBiquadFilter();
-      filt.type = 'lowpass';
-      filt.frequency.value = 520;
-      au.gain = au.ctx.createGain();
-      au.gain.gain.value = 0;
-      au.osc.connect(filt);
-      au.osc2.connect(filt);
-      filt.connect(au.gain);
-      au.gain.connect(au.ctx.destination);
-      au.osc.start();
-      au.osc2.start();
-      au.bereit = true;
+      au.osc = au.ctx.createOscillator(); au.osc2 = au.ctx.createOscillator();
+      au.osc.type = 'sawtooth'; au.osc2.type = 'triangle';
+      var filt = au.ctx.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 520;
+      au.gain = au.ctx.createGain(); au.gain.gain.value = 0;
+      au.osc.connect(filt); au.osc2.connect(filt); filt.connect(au.gain); au.gain.connect(au.ctx.destination);
+      au.osc.start(); au.osc2.start(); au.bereit = true;
     } catch (e) { /* Audio optional */ }
   }
 
@@ -474,15 +433,11 @@
       f1State.hudRefs[k] = document.getElementById('f1-' + k);
     });
 
-    function waehleReifen(typ) {
-      if (f1State.autos[1]) f1State.autos[1].naechsterReifenTyp = typ;
-    }
+    function waehleReifen(typ) { if (f1State.autos[1]) f1State.autos[1].naechsterReifenTyp = typ; }
     document.getElementById('f1-btn-soft').onclick = function () { waehleReifen('soft'); };
     document.getElementById('f1-btn-med').onclick = function () { waehleReifen('medium'); };
     document.getElementById('f1-btn-hard').onclick = function () { waehleReifen('hard'); };
-    document.getElementById('f1-btn-cam').onclick = function () {
-      f1State.kameraIndex = (f1State.kameraIndex + 1) % KAMERA_MODI.length;
-    };
+    document.getElementById('f1-btn-cam').onclick = function () { f1State.kameraIndex = (f1State.kameraIndex + 1) % KAMERA_MODI.length; };
     document.getElementById('f1-btn-race').onclick = starteNeuesRennen;
     document.getElementById('f1-btn-exit').onclick = steigeAusF1Aus;
   }
@@ -491,15 +446,9 @@
     var row = document.querySelector('#eep-cockpit .eep-btn-row');
     if (row && !document.getElementById('btn-f1-cockpit')) {
       var btn = document.createElement('button');
-      btn.id = 'btn-f1-cockpit';
-      btn.className = 'eep-btn eep-cam-btn';
-      btn.setAttribute('data-cam', '10');
-      btn.innerText = '🏎️ F1 #12 [0]';
-      btn.onclick = function (ev) {
-        ev.stopPropagation();
-        entsperreAudio();
-        steigeInF1Ein();
-      };
+      btn.id = 'btn-f1-cockpit'; btn.className = 'eep-btn eep-cam-btn';
+      btn.setAttribute('data-cam', '10'); btn.innerText = '🏎️ F1 #12 [0]';
+      btn.onclick = function (ev) { ev.stopPropagation(); entsperreAudio(); steigeInF1Ein(); };
       row.appendChild(btn);
       return true;
     }
@@ -514,57 +463,28 @@
       if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
       var k = e.key.toLowerCase();
 
-      if (e.key === '0') {
-        entsperreAudio();
-        steigeInF1Ein();
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        return;
-      }
-
+      if (e.key === '0') { entsperreAudio(); steigeInF1Ein(); e.preventDefault(); e.stopImmediatePropagation(); return; }
       if (e.key === 'Enter') {
-        if (window.EEP.aktiveKamera === 10) {
-          steigeAusF1Aus();
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          return;
-        }
-        var lara = window.EEP.laraComp;
-        var sp = f1State.autos[1];
+        if (window.EEP.aktiveKamera === 10) { steigeAusF1Aus(); e.preventDefault(); e.stopImmediatePropagation(); return; }
+        var lara = window.EEP.laraComp, sp = f1State.autos[1];
         if ((window.EEP.aktiveKamera === 1) && lara && sp && lara.el && lara.el.object3D) {
           var lp = lara.el.object3D.position;
-          if (Math.hypot(lp.x - sp.x, lp.z - sp.z) <= 6.0) {
-            entsperreAudio();
-            steigeInF1Ein();
-            e.preventDefault();
-            e.stopImmediatePropagation();
-            return;
-          }
+          if (Math.hypot(lp.x - sp.x, lp.z - sp.z) <= 6.0) { entsperreAudio(); steigeInF1Ein(); e.preventDefault(); e.stopImmediatePropagation(); return; }
         }
       }
-
       if (window.EEP.aktiveKamera !== 10) return;
       entsperreAudio();
       if (e.key === 'ArrowUp' || k === 'w') f1State.eingabe.gas = true;
       else if (e.key === 'ArrowDown' || k === 's') f1State.eingabe.bremse = true;
       else if (e.key === 'ArrowLeft' || k === 'a') f1State.eingabe.links = true;
       else if (e.key === 'ArrowRight' || k === 'd') f1State.eingabe.rechts = true;
-      else if (e.key === 'Shift') {
-        f1State.eingabe.boost = true;
-        e.stopImmediatePropagation();
-      } else if (!e.repeat && k === 'c') {
-        f1State.kameraIndex = (f1State.kameraIndex + 1) % KAMERA_MODI.length;
-      } else if (!e.repeat && k === 'r') {
-        starteNeuesRennen();
-      } else if (!e.repeat && k === 'g' && f1State.autos[1]) {
-        f1State.autos[1].automatik = !f1State.autos[1].automatik;
-      } else if (!e.repeat && k === 'e' && f1State.autos[1] && EEP.f1Physik) {
-        EEP.f1Physik.schalteGang(f1State.autos[1], 1);
-      } else if (!e.repeat && k === 'q' && f1State.autos[1] && EEP.f1Physik) {
-        EEP.f1Physik.schalteGang(f1State.autos[1], -1);
-      } else if (!e.repeat && k === 'x' && f1State.autos[1] && EEP.f1Physik) {
-        f1State.autos[1].naechsterReifenTyp = EEP.f1Physik.naechsterReifen(f1State.autos[1].naechsterReifenTyp);
-      }
+      else if (e.key === 'Shift') { f1State.eingabe.boost = true; e.stopImmediatePropagation(); }
+      else if (!e.repeat && k === 'c') f1State.kameraIndex = (f1State.kameraIndex + 1) % KAMERA_MODI.length;
+      else if (!e.repeat && k === 'r') starteNeuesRennen();
+      else if (!e.repeat && k === 'g' && f1State.autos[1]) f1State.autos[1].automatik = !f1State.autos[1].automatik;
+      else if (!e.repeat && k === 'e' && f1State.autos[1] && EEP.f1Physik) EEP.f1Physik.schalteGang(f1State.autos[1], 1);
+      else if (!e.repeat && k === 'q' && f1State.autos[1] && EEP.f1Physik) EEP.f1Physik.schalteGang(f1State.autos[1], -1);
+      else if (!e.repeat && k === 'x' && f1State.autos[1] && EEP.f1Physik) f1State.autos[1].naechsterReifenTyp = EEP.f1Physik.naechsterReifen(f1State.autos[1].naechsterReifenTyp);
     }, true);
 
     window.addEventListener('keyup', function (e) {
@@ -630,27 +550,18 @@
     var farbenMap = { lila: '#9333ea', gruen: '#16a34a', gelb: '#ca8a04', neutral: '#334155' };
     for (var s = 0; s < 3; s++) {
       var elS = r['s' + (s + 1)];
-      if (elS) {
-        elS.style.background = farbenMap[rz.sektorFarben[s]] || '#334155';
-        elS.textContent = 'S' + (s + 1) + (rz.sektorZeiten[s] ? ' ' + rz.sektorZeiten[s].toFixed(1) : '');
-      }
+      if (elS) { elS.style.background = farbenMap[rz.sektorFarben[s]] || '#334155'; elS.textContent = 'S' + (s + 1) + (rz.sektorZeiten[s] ? ' ' + rz.sektorZeiten[s].toFixed(1) : ''); }
     }
     var camBtn = document.getElementById('f1-btn-cam');
     if (camBtn) camBtn.textContent = '[C] ' + KAMERA_MODI[f1State.kameraIndex];
-
     if (f1State.bannerEl) {
       if (spieler.boxenstoppAktiv) {
-        f1State.bannerEl.style.display = 'block';
-        f1State.bannerEl.textContent = '🔧 BOXENSTOPP ' + spieler.boxenstoppTimer.toFixed(1) + 's → ' + spieler.naechsterReifenTyp.toUpperCase();
+        f1State.bannerEl.style.display = 'block'; f1State.bannerEl.textContent = '🔧 BOXENSTOPP ' + spieler.boxenstoppTimer.toFixed(1) + 's → ' + spieler.naechsterReifenTyp.toUpperCase();
       } else if (f1State.ampel && f1State.ampel.phase === 'ampel') {
-        f1State.bannerEl.style.display = 'block';
-        f1State.bannerEl.textContent = '🔴 '.repeat(f1State.ampel.roteLichter) + '⚪ '.repeat(5 - f1State.ampel.roteLichter);
+        f1State.bannerEl.style.display = 'block'; f1State.bannerEl.textContent = '🔴 '.repeat(f1State.ampel.roteLichter) + '⚪ '.repeat(5 - f1State.ampel.roteLichter);
       } else if (f1State.ampel && f1State.ampel.phase === 'go') {
-        f1State.bannerEl.style.display = 'block';
-        f1State.bannerEl.textContent = '🟢 GO! GO! GO!';
-      } else {
-        f1State.bannerEl.style.display = 'none';
-      }
+        f1State.bannerEl.style.display = 'block'; f1State.bannerEl.textContent = '🟢 GO! GO! GO!';
+      } else { f1State.bannerEl.style.display = 'none'; }
     }
     void timeMs;
   }
