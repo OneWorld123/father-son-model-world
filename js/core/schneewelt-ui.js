@@ -146,9 +146,11 @@
     });
   }
 
-  function aktualisiereHUD(z, cZ) {
+  function aktualisiereHUD(z, cZ, cX) {
     if (!sState.hudEl) return;
-    var zeigeHud = Boolean(EEP.aktiveKamera === 8 || z.inSchneewelt || z.transitionAlpha > 0.01 || (typeof cZ === 'number' && cZ < -70));
+    if (EEP.aktiveKamera === 10) { sState.hudEl.style.display = 'none'; return; }
+    var imAlpenBereich = (typeof cX !== 'number' || cX < -95) && (typeof cZ === 'number' && cZ < -70);
+    var zeigeHud = Boolean(EEP.aktiveKamera === 8 || z.inSchneewelt || z.transitionAlpha > 0.01 || imAlpenBereich);
     if (!zeigeHud) { sState.hudEl.style.display = 'none'; return; }
     sState.hudEl.style.display = 'flex';
     var wIcons = { schneefall: '🌨️', schneesturm: '🌪️', wintersonne: '☀️', eisnebel: '🌫️' };
@@ -592,7 +594,7 @@
       if (EEP.schneewelt) {
         var z = EEP.schneewelt.aktualisiere(deltaSec, { x: cX, y: cY, z: cZ });
         aktualisiereMusik(z);
-        aktualisiereHUD(z, cZ);
+        aktualisiereHUD(z, cZ, cX);
 
         if (sState.fadeOverlayEl) {
           sState.fadeOverlayEl.style.opacity = Math.max(0, Math.min(1, z.transitionAlpha));
