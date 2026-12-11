@@ -346,6 +346,7 @@
       var a = f1State.autos[i], sl = slots[i];
       a.x = sl.x; a.z = sl.z; a.yaw = sl.yaw; a.s = sl.s;
       a.v = 0; a.kmh = 0; a.boxenstoppAktiv = false;
+      a.gesamtZeit = 0; a.zielErreicht = false; a.zielZeit = null;
       a.rundenZustand = EEP.rennstrecke.erzeugeRundenZustand();
     }
     f1State.globaleBesteSektoren = [null, null, null];
@@ -543,7 +544,8 @@
     r['boost-txt'].textContent = Math.round(spieler.boostEnergie) + '%';
     r['boost-bar'].style.width = Math.round(spieler.boostEnergie) + '%';
     var rz = spieler.rundenZustand;
-    r.runde.textContent = 'Runde ' + rz.runde + ' (' + spieler.reifenTyp.toUpperCase() + ' ' + Math.round(spieler.reifenZustand) + '%)';
+    var maxR = EEP.f1Physik ? EEP.f1Physik.RENN_RUNDEN : 12;
+    r.runde.textContent = 'Runde ' + Math.min(rz.runde, maxR) + '/' + maxR + ' (' + spieler.reifenTyp.toUpperCase() + ' ' + Math.round(spieler.reifenZustand) + '%)';
     r.zeit.textContent = formatZeit(rz.aktuelleRundeZeit);
     r.best.textContent = 'Best ' + formatZeit(rz.besteRundeZeit);
 
@@ -555,7 +557,9 @@
     var camBtn = document.getElementById('f1-btn-cam');
     if (camBtn) camBtn.textContent = '[C] ' + KAMERA_MODI[f1State.kameraIndex];
     if (f1State.bannerEl) {
-      if (spieler.boxenstoppAktiv) {
+      if (spieler.zielErreicht) {
+        f1State.bannerEl.style.display = 'block'; f1State.bannerEl.textContent = '🏁 RENNEN BEENDET! 🏆 Platz ' + spieler.platz + '/' + f1State.autos.length + ' · Best ' + formatZeit(rz.besteRundeZeit) + ' · [R] Neu';
+      } else if (spieler.boxenstoppAktiv) {
         f1State.bannerEl.style.display = 'block'; f1State.bannerEl.textContent = '🔧 BOXENSTOPP ' + spieler.boxenstoppTimer.toFixed(1) + 's → ' + spieler.naechsterReifenTyp.toUpperCase();
       } else if (f1State.ampel && f1State.ampel.phase === 'ampel') {
         f1State.bannerEl.style.display = 'block'; f1State.bannerEl.textContent = '🔴 '.repeat(f1State.ampel.roteLichter) + '⚪ '.repeat(5 - f1State.ampel.roteLichter);
@@ -597,9 +601,18 @@
     }
     var ampelOk = (maxRot === 5) && (testAmpel.phase === 'frei' || testAmpel.phase === 'go');
 
-    var kiProbe = phy.erzeugeAuto({ id: 'ferrari-16', nummer: 16, x: 0, z: -114, yaw: Math.PI * 0.5, s: 0 }, str);
-    for (var tk = 0; tk < 1100; tk++) phy.schrittKI(kiProbe, null, 0.05, str, null, null);
-    var kiRundeOk = (kiProbe.rundenZustand.runde >= 2) && (kiProbe.rundenZustand.sektorZeiten[0] !== null);
+    var kiProbe = phy.erzeugeAuto({ id: 'ferrari-16', nummer: 16, x: 0, z: -114, yaw: Math.PI * 0.5, s: 0, kiTempoFaktor: 1.03 }, str);
+    var kiMaxKmh = 0;
+    for (var tk = 0; tk < 900; tk++) {
+      phy.schrittKI(kiProbe, null, 0.05, str, null, null);
+      if (kiProbe.kmh > kiMaxKmh) kiMaxKmh = kiProbe.kmh;
+    }
+    var kiRundeOk = (kiProbe.rundenZustand.runde >= 2) && (kiProbe.rundenZustand.sektorZeiten[0] !== null) && (kiMaxKmh >= 290);
+    var endPt = str.punktBeiBogenlaenge(str.laenge - 2);
+    kiProbe.x = endPt.x; kiProbe.z = endPt.z; kiProbe.yaw = endPt.yaw; kiProbe.s = endPt.s;
+    kiProbe.rundenZustand.runde = 12; kiProbe.rundenZustand.aktuelleRundeZeit = 25.0;
+    for (var tz = 0; tz < 40 && !kiProbe.zielErreicht; tz++) phy.schrittKI(kiProbe, null, 0.05, str, null, null);
+    var ziel12Ok = Boolean(kiProbe.zielErreicht);
     phy.berechnePlatzierungen(f1State.autos, str.laenge);
     var platzOk = f1State.autos.every(function (a) { return a.platz >= 1 && a.platz <= 4; });
 
@@ -634,12 +647,10 @@
 
     var res = {
       physikOk: physikOk,
-      ampelRennenOk: ampelOk && kiRundeOk && platzOk,
+      ampelRennenOk: ampelOk && kiRundeOk && ziel12Ok && platzOk,
       laraUndBestandOk: helmVerfolger && cockpitVersteckt && bestandUnberuehrt && ausstiegOk,
-      helmVerfolger: helmVerfolger,
-      cockpitVersteckt: cockpitVersteckt,
-      bestandUnberuehrt: bestandUnberuehrt,
-      ausstiegOk: ausstiegOk,
+      kiMaxKmh: kiMaxKmh,
+      ziel12Ok: ziel12Ok,
       speedAsphalt: speedAsphalt,
       kiesKmh: kiesKmh
     };

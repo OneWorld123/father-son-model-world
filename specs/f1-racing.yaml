@@ -75,7 +75,7 @@ specs:
       - Die Rennstrecke auf der Italien-Insel ist aktiv.
     when: Der Rennbetrieb läuft oder gestartet wird.
     then:
-      - Drei computergesteuerte F1-Gegner (Ferrari #16 in Rot, McLaren #4 in Papaya-Orange und Aston Martin #14 in Smaragdgrün) fahren eigenständig im Uhrzeigersinn über den Rundkurs.
+      - Drei computergesteuerte F1-Gegner (Ferrari #16 in Rot, McLaren #4 in Papaya-Orange und Aston Martin #14 in Smaragdgrün) fahren eigenständig und konkurrenzfähig im Uhrzeigersinn über den Rundkurs (auf Geraden bis über 320 km/h).
       - Vor engen Kurven, den S-Kurven und der Haarnadel bremsen die Computer-Gegner selbstständig ab und halten Überholabstand zu vorausfahrenden Wagen.
       - Das HUD zeigt fortlaufend die aktuelle Platzierung von P1/4 bis P4/4 auf Basis von gefahrener Rundenzahl und Streckenposition.
     why: Gemeinsame Zweikämpfe gegen bekannte F1-Teams machen die Strecke lebendig.
@@ -90,6 +90,16 @@ specs:
       - In der Cockpit-Perspektive werden Laras Kopf und Helm ausgeblendet, sodass das Lenkrad-Display und die Strecke freie Sicht haben.
       - Die Tonausgabe erzeugt einen drehzahlabhängigen Motorklang, der beim Stummschalten mit [M] verstummt.
     why: Verschiedene Kamerablickwinkel und passender Motorsound runden das Cockpit-Erlebnis ab.
+
+  - id: s-f1-racing-009
+    title: 12-Runden-Rennen mit Zieleinlauf und Siegerehrung
+    given:
+      - Ein Rennen auf der Italien-Insel läuft über die vorgegebene Distanz von 12 Runden.
+    when: Der Mercedes #12 die 12. Runde durch Überqueren der Start-Ziel-Linie abschließt.
+    then:
+      - Im HUD wird die aktuelle Runde im Format "Runde X/12" angezeigt.
+      - Nach dem Zieldurchgang der 12. Runde gilt das Rennen als offiziell beendet und das Banner zeigt die Zielflagge, den Endplatz (P1/4 bis P4/4), die beste Rundenzeit sowie den Hinweis zum Neustart per [R].
+    why: Ein festes Rennende nach 12 Runden macht das Rennen spannend und belohnt den Zieldurchgang.
 
 decisions:
   - id: d-f1-racing-001
@@ -156,9 +166,9 @@ tests:
           - Alle fünf roten Ampellichter erscheinen nacheinander und erlöschen danach beim Übergang in die Startphase.
       - action: Die drei KI-Gegner (Ferrari #16, McLaren #4, Aston Martin #14) über einen Umlauf simulieren.
         expected:
-          - Alle drei Computer-Gegner bewegen sich selbstständig im Uhrzeigersinn entlang der Strecke.
+          - Alle drei Computer-Gegner bewegen sich selbstständig im Uhrzeigersinn entlang der Strecke und erreichen auf der Geraden mindestens 290 km/h.
           - Bei Überfahrt über Start-Ziel steigt die Rundenzahl mindestens auf 1 und Sektorzeiten werden erfasst.
-          - Alle Fahrzeuge erhalten gültige Platzierungen von 1 bis 4.
+          - Alle Fahrzeuge erhalten gültige Platzierungen von 1 bis 4; nach Abschluss von Runde 12 wird der Zieleinlauf als beendet markiert.
     cleanup: []
 
   - id: t-f1-racing-003

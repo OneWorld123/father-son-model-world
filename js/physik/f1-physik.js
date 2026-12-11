@@ -13,6 +13,7 @@
   var MAX_KMH = 340.0;
   var BOOST_KMH = 358.0;
   var PIT_LIMIT_KMH = 80.0;
+  var RENN_RUNDEN = 12;
 
   var MAX_V = MAX_KMH / WORLD_TO_KMH;
   var BOOST_V = BOOST_KMH / WORLD_TO_KMH;
@@ -77,6 +78,9 @@
       untergrund: 'asphalt',
       s: typeof cfg.s === 'number' ? cfg.s : 0,
       rundenZustand: rz,
+      gesamtZeit: 0,
+      zielErreicht: false,
+      zielZeit: null,
       platz: cfg.platz || 1,
       kiZielQuer: typeof cfg.quer === 'number' ? cfg.quer : 0,
       kiBasisQuer: typeof cfg.quer === 'number' ? cfg.quer : 0,
@@ -86,7 +90,7 @@
 
   function erzeugeStartFeld(strecke) {
     var slots = strecke.startaufstellung();
-    var tempoFaktoren = { 'ferrari-16': 1.00, 'mercedes-12': 1.00, 'mclaren-4': 0.96, 'aston-14': 0.93 };
+    var tempoFaktoren = { 'ferrari-16': 1.03, 'mercedes-12': 1.00, 'mclaren-4': 1.00, 'aston-14': 0.97 };
     var reifenStart = { 'ferrari-16': 'soft', 'mercedes-12': 'soft', 'mclaren-4': 'medium', 'aston-14': 'hard' };
     var liste = [];
     for (var i = 0; i < slots.length; i++) {
@@ -364,8 +368,13 @@
     auto.reifenZustand = Math.max(15, auto.reifenZustand - reifen.verschleiss * Math.abs(auto.v) * step);
     auto.kmh = Math.round(Math.abs(auto.v) * WORLD_TO_KMH);
     auto.s = postInfo.s;
+    if ((!ampel || ampel.phase !== 'ampel') && !auto.zielErreicht) auto.gesamtZeit += step;
     aktualisiereGetriebe(auto, Boolean(inp.gas));
     strecke.aktualisiereRundenZustand(auto.rundenZustand, prevS, auto.s, step, globaleBesteSektoren);
+    if (!auto.zielErreicht && auto.rundenZustand.runde > RENN_RUNDEN) {
+      auto.zielErreicht = true;
+      auto.zielZeit = auto.gesamtZeit;
+    }
   }
 
   function schrittKI(auto, alleAutos, dt, strecke, ampel, globaleBesteSektoren) {
@@ -381,15 +390,16 @@
     }
 
     var prevS = auto.s;
-    var vorausNah = strecke.punktBeiBogenlaenge(auto.s + 11.0);
-    var vorausFern = strecke.punktBeiBogenlaenge(auto.s + 24.0);
+    var vorausNah = strecke.punktBeiBogenlaenge(auto.s + 9.0);
+    var vorausFern = strecke.punktBeiBogenlaenge(auto.s + 18.0);
     var maxKruemmung = Math.max(Math.abs(vorausNah.kruemmung), Math.abs(vorausFern.kruemmung));
 
-    // Kurventempo abhängig von Streckenkrümmung
-    var zielV = MAX_V * 0.92 * auto.kiTempoFaktor;
+    // Schnelles Renntempo auf Geraden (~330-350 km/h) und sportlich durch Kurven
+    var zielV = MAX_V * 1.00 * auto.kiTempoFaktor;
     if (maxKruemmung > 0.018) {
-      zielV = clamp(2.15 / Math.sqrt(maxKruemmung), 6.5, MAX_V * 0.88) * auto.kiTempoFaktor;
+      zielV = clamp(3.05 / Math.sqrt(maxKruemmung), 10.2, MAX_V * 0.96) * auto.kiTempoFaktor;
     }
+    if (auto.zielErreicht) zielV = Math.min(zielV, 7.5);
 
     // Überholabstand & seitliches Ausweichen
     var targetQuer = auto.kiBasisQuer;
@@ -403,29 +413,29 @@
           var oInfo = strecke.sucheNaechstenPunkt(other.x, other.z);
           if (Math.abs(oInfo.vorzeichenAbstand - auto.kiZielQuer) < 2.2) {
             targetQuer = oInfo.vorzeichenAbstand >= 0 ? -2.6 : 2.6;
-            if (ds < 5.0) zielV = Math.min(zielV, Math.max(5.5, other.v * 0.92));
+            if (ds < 5.0) zielV = Math.min(zielV, Math.max(8.5, other.v * 0.96));
           }
         }
       }
     }
-    auto.kiZielQuer += (targetQuer - auto.kiZielQuer) * Math.min(1, 2.5 * step);
+    auto.kiZielQuer += (targetQuer - auto.kiZielQuer) * Math.min(1, 3.2 * step);
 
     if (auto.v < zielV) {
-      auto.v = Math.min(zielV, auto.v + 9.2 * step);
+      auto.v = Math.min(zielV, auto.v + 13.2 * step);
       auto.bremsGluehen = Math.max(0, auto.bremsGluehen - 3.0 * step);
     } else {
-      auto.v = Math.max(zielV, auto.v - 14.0 * step);
+      auto.v = Math.max(zielV, auto.v - 16.5 * step);
       auto.bremsGluehen = Math.min(1.0, auto.bremsGluehen + 4.0 * step);
     }
 
-    // Sanftes Lenken zum Zielpunkt auf dem Spline
+    // Strafferes Lenken zum Zielpunkt auf dem Spline
     var lookPt = strecke.punktBeiBogenlaenge(auto.s + 6.5);
     var zx = lookPt.x + lookPt.nx * auto.kiZielQuer;
     var zz = lookPt.z + lookPt.nz * auto.kiZielQuer;
     var zielYaw = Math.atan2(-(zx - auto.x), -(zz - auto.z));
     var diff = normWinkel(zielYaw - auto.yaw);
     auto.lenkWinkel = clamp(diff * 0.6, -0.35, 0.35);
-    auto.yaw = normWinkel(auto.yaw + clamp(diff * 6.5 * step, -3.0 * step, 3.0 * step));
+    auto.yaw = normWinkel(auto.yaw + clamp(diff * 8.0 * step, -3.8 * step, 3.8 * step));
 
     auto.x += -Math.sin(auto.yaw) * auto.v * step;
     auto.z += -Math.cos(auto.yaw) * auto.v * step;
@@ -436,13 +446,20 @@
     auto.untergrund = curInfo.untergrund;
     auto.kmh = Math.round(Math.abs(auto.v) * WORLD_TO_KMH);
     auto.regenLeuchte = false;
+    if (!auto.zielErreicht) auto.gesamtZeit += step;
     aktualisiereGetriebe(auto, auto.v < zielV);
     strecke.aktualisiereRundenZustand(auto.rundenZustand, prevS, auto.s, step, globaleBesteSektoren);
+    if (!auto.zielErreicht && auto.rundenZustand.runde > RENN_RUNDEN) {
+      auto.zielErreicht = true;
+      auto.zielZeit = auto.gesamtZeit;
+    }
   }
 
   function berechnePlatzierungen(alleAutos, streckenLaenge) {
     if (!alleAutos || !alleAutos.length) return [];
     var sortiert = alleAutos.slice().sort(function (a, b) {
+      if (a.zielErreicht && b.zielErreicht) return (a.zielZeit || 0) - (b.zielZeit || 0);
+      if (a.zielErreicht !== b.zielErreicht) return a.zielErreicht ? -1 : 1;
       var pa = ((a.rundenZustand ? a.rundenZustand.runde : 1) * streckenLaenge) + (a.s || 0);
       var pb = ((b.rundenZustand ? b.rundenZustand.runde : 1) * streckenLaenge) + (b.s || 0);
       return pb - pa;
@@ -458,6 +475,7 @@
     MAX_KMH: MAX_KMH,
     BOOST_KMH: BOOST_KMH,
     PIT_LIMIT_KMH: PIT_LIMIT_KMH,
+    RENN_RUNDEN: RENN_RUNDEN,
     REIFEN: REIFEN,
     REIFEN_REIHENFOLGE: REIFEN_REIHENFOLGE,
     erzeugeAuto: erzeugeAuto,
