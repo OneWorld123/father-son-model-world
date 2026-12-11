@@ -65,6 +65,8 @@ Maßgebliche Referenz im Repository ist **[docs/specs-decisions-tests.md](file:/
   - `js/core/italien-wahrzeichen-ui.js` (Italien-Insel Wahrzeichen: Kolosseum, Südtirol/Drei Zinnen/Seilbahn, Pisa, Venedig, Vesuv, Amalfi, Trevi-Brunnen & Gelateria)
   - `js/core/italien-ui.js` (Italien-Insel 3D-Terrain, geschlossene Formel-Rennstrecke, Start/Ziel-Brücke, Boxengasse, Porto Italia, Fähre, Volare-Musik `6jWsIpAbo-8` & Kamera-1-Wrapper)
   - `js/core/f1-ui.js` (Mercedes-AMG F1 #12 Kimi Antonelli, Lara Croft mit Rennhelm im Cockpit, 3 KI-Gegner, Boxencrew, F1-HUD, 3 Kameras & WebAudio V6-Sound)
+  - `js/core/simpleplanes-ui.js` (SimplePlanes-Archipel im Südwest-Ozean: Wright Isles, Sky Park City + Durchflug-Brücke, Mega-Rampe, Krakabloa-Vulkan + Felsbogen, Yeager Airport, Snowstone, kreuzender Flugzeugträger USS Tiny, 10 Stunt-Ringe & Top-Gun-Musik `zCTJmXrgsFg`)
+  - `js/core/stuntflug-ui.js` (4 umschaltbare SimplePlanes-Flieger mit Start-Wasserflugzeug, Lara Croft mit Pilotenhelm im Cockpit Modus 11, Rauchspur `[K]`, Boost `[Shift]`, HUD & WebAudio-Sound)
   - `js/welt/welt-karte.js` (`EEP.welt.abfrage`, unterstützt kontinuierliche `zone.hoeheFn(x, z)`-Höhenfunktionen)
   - `js/welt/fahrzeug-transport.js` (`EEP.transport` – Paket I: begehbarer Fahrzeug-Innenraum für Lara Croft & G-Klassen-Verladung über Rampen auf Schiff/Frachtflugzeug)
   - `js/welt/pyramiden-kammer.js` (`EEP.pyramide` – Tomb-Raider-Pyramidenwelt: Hohlraum-Kollisionen, Geheimknopf, Tor-Steuerung, Feuerschalen & Musik-Fade/Resume-Zustand)
@@ -72,10 +74,12 @@ Maßgebliche Referenz im Repository ist **[docs/specs-decisions-tests.md](file:/
   - `js/welt/schneewelt.js` (`EEP.schneewelt` – Paket L: Domänenlogik für Schneetal-Topographie, Talkessel-Kollisionen, Tunnel-Schwarzblende, Winter-Wetterzustände & Musik-Fade/Resume)
   - `js/welt/italien.js` (`EEP.italien` – Domänenlogik für Italien-Insel, Küstenpolygon, Hafenmole, Dolomiten-/Vesuv-Höhenfeld, Kolosseum-Tore & Musik-Fade/Resume)
   - `js/welt/rennstrecke.js` (`EEP.rennstrecke` – Domänenlogik für geschlossenen Catmull-Rom-Kurs im Uhrzeigersinn, Boxengasse, Sektoren, Rundenzeiten & Startaufstellung)
+  - `js/welt/simpleplanes.js` (`EEP.simpleplanes` – Domänenlogik für SimplePlanes-Archipel, 4 Inseln, kreuzende USS Tiny, 10 Stunt-Ring-Trigger & Musik-Fade/Resume)
   - `js/physik/kollision.js` (`EEP.kollision` 8m Spatial Hash)
   - `js/physik/fahrzeug-physik.js` (`EEP.fahrzeugPhysik`)
   - `js/physik/flug-physik.js` (`EEP.flugPhysik` – Paket E: Landeklappen 0/1/2/FULL, Störklappen/Spoilers, Stall/Overspeed, ILS Localizer & 3°-Gleitpfad, Autothrottle & Auto-Schubumkehr)
   - `js/physik/f1-physik.js` (`EEP.f1Physik` – F1-Fahrphysik mit Abtrieb, 8-Gang-Getriebe, Boost/Active-Aero, Kiesbett, Boxenstopp, 3 KI-Gegner & Platzierung)
+  - `js/physik/stuntflug-physik.js` (`EEP.stuntflugPhysik` – 4 Flugprofile inkl. Wasserflugzeug-Schwimmerlandung, Träger-Fangseil/Katapult & Mega-Rampen-Sprung)
   - `js/physik/schaden.js` (`EEP.schaden`)
 - **Reine Logik-Module DOM-/Engine-frei halten:** Reine Simulations- und Physikmodule (`eep-kern.js`, `welt-karte.js`, `kollision.js`, `fahrzeug-physik.js`, `schaden.js` usw.) dürfen keine direkten `AFRAME`-, `THREE.`- oder `document.`-Aufrufe enthalten, damit sie deterministisch und headless testbar bleiben.
 - **Keine redundanten Dritt-Libraries unter `js/`:** Evaluation (10/2026) hat gezeigt, dass externe Bibliotheken wie `Yuka.js`, `SunCalc.js` oder `Tween.js` mit dem flachen Skalar-Datenmodell (`{ x, y, z, yaw, v }`), dem deterministischen `tick(dt)`-Takt und dem `< 800`-Zeilen-Check (`t-architecture-lod-001`) kollidieren. Stattdessen nutzen wir in der Simulationsschicht schlanke, allokationsfreie Skalar-Mathematik und in der View-Schicht die bereits in A-Frame 1.5.0 enthaltenen Bordmittel (`THREE.CatmullRomCurve3`, `THREE.InstancedMesh`, A-Frame `animation` / `anime.js`).

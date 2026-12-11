@@ -527,11 +527,14 @@
     f1State.hudEl.style.display = aktiv ? 'flex' : 'none';
     var cockpit = document.getElementById('eep-cockpit');
     if (aktiv) {
+      f1State.hudWarAktiv = true;
       if (cockpit) cockpit.classList.add('auto-modus-oben');
     } else {
       if (f1State.bannerEl) f1State.bannerEl.style.display = 'none';
-      if (cockpit && window.EEP.aktiveKamera !== 8) cockpit.classList.remove('auto-modus-oben');
-      setzeUntereLeistenSichtbar(true);
+      if (f1State.hudWarAktiv) {
+        f1State.hudWarAktiv = false;
+        if (cockpit && window.EEP.aktiveKamera !== 8 && window.EEP.aktiveKamera !== 11) cockpit.classList.remove('auto-modus-oben');
+      }
       return;
     }
     if (!spieler) return;

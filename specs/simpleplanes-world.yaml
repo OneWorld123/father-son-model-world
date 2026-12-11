@@ -1,0 +1,161 @@
+schema_version: 1
+area: simpleplanes-world
+title: SimplePlanes-Archipel im Südwest-Ozean – Wright Isles, kreuzende USS Tiny, Krakabloa, Yeager, Snowstone, 10 Stunt-Ringe und 4 Baukasten-Flieger
+
+specs:
+  - id: s-simpleplanes-world-001
+    title: Lage und Inseln des SimplePlanes-Archipels im Südwest-Ozean
+    given:
+      - Die Weltansicht ist geöffnet.
+    when: Der Spieler in den südwestlichen Ozeanbereich zwischen X = -322 bis -38 und Z = +118 bis +342 fliegt oder per Schnellreise dorthin wechselt.
+    then:
+      - Südlich von Deutschland/Ostsee und westlich von Afrika liegen die vier Inseln des SimplePlanes-Archipels: Wright Isles, Vulkan-Insel Krakabloa, Yeager Island und Snowstone.
+      - Die Inseln sind rundherum von einem schmalen Sandstrand und offenem Meer umgeben und berühren weder Europa, Italien, Afrika noch Mexiko.
+      - Wiesen, Strände, Pisten und Anhöhen tragen die Spielfigur und Fahrzeuge sicher ohne Durchfallen ins Wasser.
+    why: Die aus SimplePlanes-Videos bekannten Inseln bilden eine eigene Flug- und Stuntwelt ohne Überschneidung mit bestehenden Kontinenten.
+
+  - id: s-simpleplanes-world-002
+    title: Wright Isles mit Wright Airport, Sky Park City und Mega-Rampe
+    given:
+      - Der Spieler befindet sich auf Wright Isles (X = -265 bis -175, Z = +170 bis +255).
+    when: Der Spieler über die Hauptinsel rollt, fährt oder fliegt.
+    then:
+      - Eine 68 m lange befestigte Start- und Landebahn (Wright Airport) mit Tower und Hangar liegt eben in West-Ost-Richtung auf der Insel.
+      - Im Südwesten der Insel steht Sky Park City mit mehreren Hochhäusern und einem hohen goldenen Brückenbogen, der im Flug unterquert werden kann.
+      - Eine bunt markierte Sprung- und Looping-Rampe steigt Richtung Osten bis auf ca. 5,2 m Höhe an und ist sowohl für Flugzeuge als auch für die Mercedes G-Klasse befahrbar.
+    why: Wright Airport, Sky Park City und die Mega-Rampe gehören zu den bekanntesten Schauplätzen der Mini-Videos.
+
+  - id: s-simpleplanes-world-003
+    title: Langsam kreuzender Flugzeugträger USS Tiny mit Fangseil und Katapult
+    given:
+      - Die 3D-Welt läuft und das SimplePlanes-Archipel ist aktiv.
+    when: Ein Flugzeug auf dem Meer östlich von Wright Isles auf das Flugdeck des Flugzeugträgers zusteuert oder darauf aufsetzt.
+    then:
+      - Der Flugzeugträger USS Tiny (56 m Länge, 16 m Breite, Deckhöhe 3,2 m, 100 Prozent waffenfrei) kreuzt kontinuierlich und langsam auf einer ruhigen Ovalbahn über den Ozean.
+      - Beim Aufsetzen auf dem Flugdeck greift die Fangseil-Bremsung und bringt das Flugzeug sicher auf dem Deck zum Stehen.
+      - Ein auf dem Deck stehendes Flugzeug wird synchron mit der Bewegung des Trägers mitgeführt; bei Vollgas mit aktiviertem Boost startet ein Katapult-Schub nach vorn.
+    why: Trägerlandungen und Katapultstarts auf der sich bewegenden USS Tiny sind die beliebteste Challenge in SimplePlanes.
+
+  - id: s-simpleplanes-world-004
+    title: Vulkan-Insel Krakabloa, Yeager Airport und Snowstone
+    given:
+      - Der Spieler erkundet das südliche und östliche Archipel.
+    when: Das Flugzeug oder die Kamera die äußeren Inseln ansteuert.
+    then:
+      - Auf Krakabloa ragt ein bis zu 38 m hoher Vulkan mit ruhiger Rauchfahne, einem durchfliegbaren Fels-Tunnelbogen sowie der Piste Bandit Airport empor.
+      - Im Südwesten liegt Yeager Airport mit Startbahn und einem rot-weißen Leuchtturm an der Küste.
+      - Im Süden liegt die verschneite Felseninsel Snowstone mit erhöhter Schnee- und Felsfläche sowie einer Bergpiste.
+    why: Abwechslungsreiche Ziel-Flugplätze machen Inselhüpfen spannend.
+
+  - id: s-simpleplanes-world-005
+    title: Zehn leuchtende Stunt-Ringe mit Zeitmessung und Erfolgsklang
+    given:
+      - Der Spieler steuert einen der SimplePlane-Flieger durch das Archipel.
+    when: Das Flugzeug durch einen der zehn großen Stunt-Ringe fliegt.
+    then:
+      - Die zehn Stunt-Ringe bilden eine abwechslungsreiche Flug-Route von Wright Airport über USS Tiny, Krakabloas Felsbogen, Snowstone, Yeager Airport und durch die Sky-Park-Brücke.
+      - Jeder durchflogene Ring wechselt sichtbar seine Farbe von Gold zu Grün, erhöht den Zähler von 0/10 bis 10/10 und spielt einen klaren Erfolgsklang.
+      - Beim Erreichen aller 10 Ringe zeigt das Banner den Abschluss inklusive benötigter Challenge-Zeit an.
+    why: Ringe geben Kindern und Erwachsenen ein klares, belohnendes Flugziel.
+
+  - id: s-simpleplanes-world-006
+    title: Vier wählbare SimplePlane-Flieger mit Wasserflugzeug als Standard-Startflieger
+    given:
+      - Das SimplePlanes-Cockpit ist geöffnet.
+    when: Der Spieler einsteigt oder per Taste [T] bzw. HUD-Knopf das Flugzeugmodell wechselt.
+    then:
+      - Beim Start auf Wright Airport steht serienmäßig das türkis-gelbe Wasserflugzeug mit zwei Schwimmern bereit, das sicher auf dem Ozean landen und direkt vom Wasser wieder starten kann.
+      - Per Knopfdruck oder Taste [T] lässt sich jederzeit zwischen allen vier komplett waffenfreien Designs wechseln: Wasserflugzeug, Stunt-Propeller, Turbo-Jet und Mega-Segler.
+      - Alle Flieger unterstützen Turbo-Boost mit [Shift], zuschaltbare Kunstflug-Rauchspur mit [K], drei Kameraperspektiven mit [C] sowie automatische sanfte Flügel-Stabilisierung.
+    why: Der Sohn wünschte ausdrücklich das Wasserflugzeug als Startflieger sowie alle vier Baukasten-Designs aus den Videos.
+
+  - id: s-simpleplanes-world-007
+    title: Einstieg per Taste [-], Ausstieg auf Wright Airport und Fliegermusik
+    given:
+      - Die 3D-Welt ist geladen.
+    when: Der Spieler [-] oder den HUD-Knopf "✈️ SimplePlane" auslöst, über das Archipel fliegt und anschließend mit [Enter] aussteigt.
+    then:
+      - Beim Einstieg nimmt Lara Croft mit einem Pilotenhelm im Cockpit Platz; die Kamera schaltet in den eigenen Flugmodus und das SimplePlanes-HUD erscheint ohne Überlappung mit Alpen-Leisten.
+      - Beim Betreten des Archipels wird die Fliegermusik innerhalb von ca. 3 Sekunden eingeblendet und beim Verlassen ausgeblendet sowie pausiert.
+      - Beim Aussteigen mit [Enter] steht Lara sicher neben dem Flieger oder auf Wright Airport, ohne nach Deutschland zurückversetzt zu werden.
+    why: Nahtloser Wechsel zwischen Fliegen, Spazieren und anderen Fahrzeugen rundet das Archipel ab.
+
+decisions:
+  - id: d-simpleplanes-world-001
+    title: Dedizierter Kameramodus 11 und Koordinatenraum im Südwest-Ozean
+    status: accepted
+    specs: [s-simpleplanes-world-001, s-simpleplanes-world-006, s-simpleplanes-world-007]
+    decision: Das Archipel nutzt den freien Ozeanraum X = -322..-38, Z = +118..+342 und einen eigenen Kameramodus 11, ohne window.EEP.autos oder baukasten.js zu verändern.
+    why: Wahrt die Kompatibilität zu archtest (exakt zwei Straßenfahrzeuge) und verhindert Konflikte mit bestehenden Kontinenten und Fährlinien.
+
+  - id: d-simpleplanes-world-002
+    title: Reine Stuntflug- und Archipel-Logik getrennt von 3D-Darstellung
+    status: accepted
+    specs: [s-simpleplanes-world-002, s-simpleplanes-world-003, s-simpleplanes-world-005, s-simpleplanes-world-006]
+    decision: js/welt/simpleplanes.js kapselt Insel-Höhenfelder, die Ovalbahn der USS Tiny, Ring-Trigger und Musik-Zustand; js/physik/stuntflug-physik.js berechnet alle 4 Flugprofile, Wasserlandung, Fangseil und Katapult ohne DOM/Three.js; js/core/simpleplanes-ui.js und js/core/stuntflug-ui.js übernehmen die 3D-Ansicht.
+    why: Einhaltung der Modulgrenze unter 800 Zeilen und headless Testbarkeit der Physik.
+
+  - id: d-simpleplanes-world-003
+    title: Fliegermusik-Integration mit Pause/Resume und Test-Skip
+    status: accepted
+    specs: [s-simpleplanes-world-007]
+    decision: Das Archipel verwendet den versteckten YouTube-Player mit der Video-ID zCTJmXrgsFg und 3-Sekunden-Lautstärkerampe, überspringt jedoch externe YouTube-Skriptaufrufe während automatisierter Headless-Tests.
+    why: Sichert schnelle Testläufe ohne externe Netzwerk-Timeouts und angenehme Übergänge im Spielbetrieb.
+
+tests:
+  - id: t-simpleplanes-world-001
+    title: Insellagen, Höhen und USS-Tiny-Deckbewegung prüfen
+    specs: [s-simpleplanes-world-001, s-simpleplanes-world-002, s-simpleplanes-world-003, s-simpleplanes-world-004]
+    suites: [smoke, regression]
+    areas: [simpleplanes-world]
+    risk: high
+    requires: [local-http-server, headless-edge-webgl]
+    preconditions:
+      - welt.html ist mit dem Parameter simpleplanestest=1 geladen.
+    steps:
+      - action: Die Weltabfrage auf Wright Airport (-220, 196), dem Krakabloa-Vulkankegel (-85, 295), Snowstone (-205, 315) und im freien Meer (-150, 200) ausführen.
+        expected:
+          - Wright Airport liefert Strassen-/Landmassen-Untergrund bei ca. 0,3 m Höhe.
+          - Der Vulkan Krakabloa erreicht mindestens 25 m Höhe, Snowstone mindestens 3,5 m und das offene Meer dazwischen meldet Wasser.
+      - action: Die Position der kreuzenden USS Tiny über zwei Sekunden fortschalten.
+        expected:
+          - Die Schiffsposition verschiebt sich kontinuierlich entlang ihrer Ovalbahn und das Deck bleibt ca. 3,2 m hoch begeh- bzw. landbar.
+    cleanup: []
+
+  - id: t-simpleplanes-world-002
+    title: Wasserflugzeug, Wasserlandung, Fangseil, Katapult und 4 Flieger prüfen
+    specs: [s-simpleplanes-world-003, s-simpleplanes-world-006]
+    suites: [regression]
+    areas: [simpleplanes-world]
+    risk: high
+    requires: [local-http-server, headless-edge-webgl]
+    preconditions:
+      - welt.html ist mit dem Parameter simpleplanestest=1 geladen.
+    steps:
+      - action: Das Standard-Startflugzeug prüfen und eine Wasserlandung auf offenem Meer (-150, 160) simulieren sowie alle 4 Typen durchschalten.
+        expected:
+          - Das Startflugzeug ist das Wasserflugzeug; bei Kontakt mit der Meeresoberfläche bleibt es oberhalb 0,6 m gleitfähig statt zu versinken.
+          - Alle vier Typen (wasserflugzeug, stuntprop, turbojet, megasegler) lassen sich aktivieren und entwickeln im Schub steigende Geschwindigkeit.
+      - action: Eine Landung auf dem Flugdeck der USS Tiny sowie anschließend Vollgas mit Boost simulieren.
+        expected:
+          - Auf dem Deck löst das Fangseil spürbare Bremswirkung aus; mit Schub und Boost greift die Katapultbeschleunigung über 180 km/h hinaus.
+    cleanup: []
+
+  - id: t-simpleplanes-world-003
+    title: Stunt-Ringe, Lara-Einstieg mit Helm und Ausstieg prüfen
+    specs: [s-simpleplanes-world-005, s-simpleplanes-world-007]
+    suites: [regression]
+    areas: [simpleplanes-world]
+    risk: high
+    requires: [local-http-server, headless-edge-webgl]
+    preconditions:
+      - welt.html ist mit dem Parameter simpleplanestest=1 geladen.
+    steps:
+      - action: Ein Flugzeug nacheinander durch die Koordinaten aller 10 Stunt-Ringe führen.
+        expected:
+          - Der Ring-Zähler steigt schrittweise bis auf 10/10 und markiert die Challenge als abgeschlossen.
+      - action: In Kameramodus 11 einsteigen, Lara-Kopf in Verfolger- und Cockpitkamera prüfen und wieder aussteigen.
+        expected:
+          - In der Verfolgerkamera trägt Lara den sichtbaren Pilotenhelm; in der Cockpitkamera ist er ausgeblendet.
+          - Nach dem Aussteigen steht Lara innerhalb des SimplePlanes-Archipels (X zwischen -325 und -35) und es verbleiben genau zwei Straßenfahrzeuge im Bestand.
+    cleanup: []
