@@ -32,7 +32,7 @@ specs:
     when: Der Spieler mit Pfeiltasten oder WASD beschleunigt, lenkt oder bremst.
     then:
       - Mit steigender Geschwindigkeit erhöht der aerodynamische Abtrieb die Kurvenhaftung des Fahrzeugs.
-      - Das 8-Gang-Getriebe (plus Leerlauf und Rückwärtsgang) schaltet automatisch oder manuell per [Q]/[E] und zeigt Drehzahl sowie bis zu 375 km/h auf dem Tacho im Modellmaßstab (~20–28 s pro Runde) an.
+      - Das 8-Gang-Getriebe (plus Leerlauf und Rückwärtsgang) schaltet automatisch oder manuell per [Q]/[E] und zeigt Drehzahl sowie bis zu 680 km/h auf dem Tacho im Modellmaßstab (~12–18 s pro Runde) an.
       - Im Kiesbett neben der Strecke sinkt die Haftung deutlich und das Fahrzeug wird stark auf unter 80 km/h abgebremst; Randsteine erzeugen ein spürbares Rattern.
     why: Das F1-Auto soll sich spürbar dynamischer als normale Straßenfahrzeuge verhalten und trotzdem für Vater und Sohn leicht kontrollierbar bleiben.
 
@@ -43,7 +43,7 @@ specs:
     when: Der Spieler die Umschalttaste [Shift] gedrückt hält, solange die Batterie über 2 Prozent geladen ist.
     then:
       - Die obere Klappe des Heckflügels öffnet sich sichtbar nach oben.
-      - Die Höchstgeschwindigkeit steigt von 375 km/h auf bis zu 410 km/h und die Beschleunigung nimmt zu.
+      - Die Höchstgeschwindigkeit steigt von 680 km/h auf bis zu 740 km/h und die Beschleunigung nimmt zu.
       - Die Boost-Batterieanzeige (0 bis 100 Prozent) entlädt sich beim Nutzen und regeneriert sich beim Rollen und Bremsen.
     why: Ein kindgerechter Überhol-Boost erhöht die Spannung auf den Geraden.
 
@@ -75,7 +75,7 @@ specs:
       - Die Rennstrecke auf der Italien-Insel ist aktiv.
     when: Der Rennbetrieb läuft oder gestartet wird.
     then:
-      - Drei computergesteuerte F1-Gegner (Ferrari #16 in Rot, McLaren #4 in Papaya-Orange und Aston Martin #14 in Smaragdgrün) fahren eigenständig und konkurrenzfähig im Uhrzeigersinn über den Rundkurs (auf Geraden bis über 360 km/h).
+      - Drei computergesteuerte F1-Gegner (Ferrari #16 in Rot, McLaren #4 in Papaya-Orange und Aston Martin #14 in Smaragdgrün) fahren eigenständig und konkurrenzfähig im Uhrzeigersinn über den Rundkurs (auf Geraden bis über 660 km/h).
       - Vor engen Kurven, den S-Kurven und der Haarnadel bremsen die Computer-Gegner selbstständig ab und halten Überholabstand zu vorausfahrenden Wagen.
       - Das HUD zeigt fortlaufend die aktuelle Platzierung von P1/4 bis P4/4 auf Basis von gefahrener Rundenzahl und Streckenposition.
     why: Gemeinsame Zweikämpfe gegen bekannte F1-Teams machen die Strecke lebendig.
@@ -106,7 +106,7 @@ decisions:
     title: Modellmaßstab und Tempo-Umrechnung für kontrollierbare Rundenzeiten
     status: accepted
     specs: [s-f1-racing-003, s-f1-racing-004]
-    decision: Die Anzeige im Tacho skaliert Weltgeschwindigkeit mit dem Faktor 10.5 km/h pro 1 m/s (375 km/h entsprechen ca. 35.7 m/s in der 3D-Welt, mit Boost 410 km/h ca. 39.0 m/s). Damit dauert eine Umrundung der ca. 430 m langen Strecke rasante 20 bis 28 Sekunden.
+    decision: Die Anzeige im Tacho skaliert Weltgeschwindigkeit mit dem Faktor 13.5 km/h pro 1 m/s (680 km/h entsprechen ca. 50.4 m/s in der 3D-Welt, mit Boost 740 km/h ca. 54.8 m/s). Damit dauert eine Umrundung der ca. 430 m langen Strecke rasante 12 bis 18 Sekunden.
     why: Reale 94 m/s wären auf einem 170 m breiten Inselmodellbahn-Brett innerhalb einer Sekunde überfahren und unsteuerbar.
 
   - id: d-f1-racing-002
