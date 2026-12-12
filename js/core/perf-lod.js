@@ -405,6 +405,9 @@
       .substring(0, 18);
 
     badge.textContent = fps + ' FPS · ' + ms + ' ms · Last ' + last + ' % · Stufe ' + stufeName + modusSuffix + ' | ' + gpuShort;
+    if (EEP && EEP.gpuInfo && /Intel/i.test(EEP.gpuInfo)) {
+      badge.title = 'WebGL high-performance aktiv, aber Windows weist diesem Browser noch Intel zu. Tipp: Windows-Einstellungen → System → Bildschirm → Grafik → App auf "Hohe Leistung" (dedizierte GPU) stellen.';
+    }
 
     if (fps >= 55 && last < 70) {
       badge.style.color = '#4ade80';

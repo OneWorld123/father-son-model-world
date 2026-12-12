@@ -3,19 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <title>3D-Modelleisenbahn – Deutschland ⇄ Ozean ⇄ Amerika</title>
-  <!-- ERZWINGT DEDIZIERTE NVIDIA HIGH-PERFORMANCE GPU & LOW-LATENCY WEBGL2 IN EDGE -->
+  <!-- ERZWINGT DEDIZIERTE HIGH-PERFORMANCE GPU & LOW-LATENCY WEBGL2 -->
   <script>
     (function () {
-      const origGetContext = HTMLCanvasElement.prototype.getContext;
-      HTMLCanvasElement.prototype.getContext = function (type, attrs) {
-        if (type === 'webgl' || type === 'webgl2' || type === 'experimental-webgl') {
-          attrs = Object.assign({}, attrs, {
-            powerPreference: 'high-performance',
-            antialias: true
-          });
-        }
-        return origGetContext.call(this, type, attrs);
-      };
+      function patchGetContext(proto) {
+        if (!proto || !proto.getContext || proto.getContext._gpuHighPerf) return;
+        const origGetContext = proto.getContext;
+        proto.getContext = function (type, attrs) {
+          if (type === 'webgl' || type === 'webgl2' || type === 'experimental-webgl') {
+            attrs = Object.assign({}, attrs, {
+              powerPreference: 'high-performance',
+              antialias: true,
+              failIfMajorPerformanceCaveat: false
+            });
+          }
+          return origGetContext.call(this, type, attrs);
+        };
+        proto.getContext._gpuHighPerf = true;
+      }
+      if (typeof HTMLCanvasElement !== 'undefined') patchGetContext(HTMLCanvasElement.prototype);
+      if (typeof OffscreenCanvas !== 'undefined') patchGetContext(OffscreenCanvas.prototype);
     })();
   </script>
   <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
@@ -58,7 +65,7 @@
 <body style="margin: 0; overflow: hidden; background: #000;">
 
   <a-scene
-    renderer="antialias: true; colorManagement: true; highRefreshRate: true"
+    renderer="antialias: true; colorManagement: true; highRefreshRate: true; powerPreference: high-performance"
     fog="type: exponential; color: #bae6fd; density: 0.002"
     shadow="type: pcf"
     ki-steuerung>

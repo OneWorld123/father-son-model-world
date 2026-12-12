@@ -1,7 +1,9 @@
 # Startet Edge mit echtem WebGL, schiesst einen Screenshot von welt.html und liest alle Console/JS-Logs aus.
 $edge = @("C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe","C:\Program Files\Microsoft\Edge\Application\msedge.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
-$shot = "C:\Users\Markus\.gemini\antigravity\brain\1c19476e-1808-4bdf-b72c-9116af9b0e6c\screenshot_welt.png"
-$err  = "C:\Users\Markus\.gemini\antigravity\brain\1c19476e-1808-4bdf-b72c-9116af9b0e6c\scratch\console.log"
+$outDir = if ($env:EEP_TEST_OUT) { $env:EEP_TEST_OUT } else { Join-Path $env:TEMP "eep_test_out" }
+New-Item -ItemType Directory -Path $outDir -Force | Out-Null
+$shot = Join-Path $outDir "screenshot_welt.png"
+$err  = Join-Path $outDir "console.log"
 $prof = "$env:TEMP\eep_shot_$([guid]::NewGuid().ToString('N').Substring(0,8))"
 
 Remove-Item $shot -ErrorAction SilentlyContinue

@@ -219,7 +219,8 @@ flowchart TD
 
 * **Betriebssystem:** Windows 10 oder Windows 11 (empfohlen für GPU-Hardware-Beschleunigung).
 * **Browser:** Microsoft Edge, Google Chrome, Brave oder Firefox mit aktiviertem **WebGL 2.0**.
-* **Grafikkarte:** Dedizierte GPU (z. B. Nvidia GeForce GTX 950M oder besser) für stabile 60 FPS mit weichen Schatten (`pcfsoft`) und PBR-Materialien.
+* **Grafikkarte & GPU-Vorrang (`powerPreference: 'high-performance'`):** Dedizierte GPU (z. B. Nvidia GeForce GTX 950M oder besser). [`welt.html`](welt.html) setzt per frühem `getContext`-Wrapper (für `HTMLCanvasElement` & `OffscreenCanvas`) sowie `<a-scene renderer="... powerPreference: high-performance">` automatisch Priorität auf die dedizierte GPU.
+  * *Tipp für Optimus-/Dual-GPU-Laptops (insbesondere Antigravity-Seitenleiste):* Falls das FPS-Badge trotzdem `Intel` anzeigt, weist Windows dem App-Prozess noch die Stromspar-GPU zu. Einmalig in **Windows-Einstellungen → System → Bildschirm → Grafik** für die jeweilige App (Antigravity / Browser) **„Hohe Leistung“** aktivieren.
 * **Automatisches Performance-LOD (`js/core/perf-lod.js`):** Ein integrierter Frame-Pacing-Wächter misst kontinuierlich die Bildwiederholrate. Sinkt die Performance unter 30 FPS, drosselt das System automatisch Schattenauflösung und Fernsicht (`Stufe Hoch → Mittel → Niedrig`), um Ruckler zu vermeiden.
 
 ---

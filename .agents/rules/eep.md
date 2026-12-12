@@ -102,6 +102,9 @@ Damit der User sich nicht selbst um Modellwechsel oder Token-Sparen kümmern mus
 
 ## 7. Git-Workflow & Selbstständige Pflege dieser Regeldatei (`.agents/rules/eep.md`)
 - **Immer sofort auf Remote pushen:** Nach **jedem** `git commit` (oder Merge) wird unmittelbar ein `git push` auf das Remote-Repository (`origin`) ausgeführt.
+- **`README.md` immer parallel pflegen:** Bei jeder neuen Welt, jedem Fahrzeug, jeder Steuerung oder neuen Spezifikation wird `README.md` direkt im selben Schritt aktualisiert.
+- **Datenschutz – Niemals personenbezogene Daten (PII) ins Repo:** Keine Klarnamen, lokalen Benutzerpfade (`<Home>` / Profilordner), E-Mail-Adressen, Telefonnummern, Initialen oder Tokens in Code, Skripte, Docs, Specs oder Commits einchecken. Für Skript-Ausgaben immer relative Pfade oder `$env:TEMP` verwenden und vor dem Commit kurz prüfen.
+- **GPU-Vorrang (`powerPreference: 'high-performance'`):** Den frühen WebGL-`getContext`-Wrapper in `welt.html` (sowie `powerPreference: high-performance` in `<a-scene renderer="...">`) immer beibehalten.
 - Der Agent hält `.agents/rules/eep.md` **proaktiv und ungefragt** aktuell, sobald:
 - ein neues Modul unter `js/` oder eine neue Spezifikationsdatei unter `specs/` hinzukommt,
 - der User Arbeitsweise, Modell-/Subagenten-Strategie, Qualitätskriterien oder Projektregeln anpasst oder korrigiert,

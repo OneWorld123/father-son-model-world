@@ -6,8 +6,10 @@
 )
 # Startet Edge im Headless-WebGL-Modus, prüft die Kamera/Fahrphysik/Lara-Croft und speichert den Screenshot
 $edge = @("C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe","C:\Program Files\Microsoft\Edge\Application\msedge.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
-$shot = if ($OutFile) { $OutFile } else { "C:\Users\Markus\.gemini\antigravity\brain\1c19476e-1808-4bdf-b72c-9116af9b0e6c\$OutName" }
-$err  = "C:\Users\Markus\.gemini\antigravity\brain\1c19476e-1808-4bdf-b72c-9116af9b0e6c\scratch\console_auto.log"
+$outDir = if ($env:EEP_TEST_OUT) { $env:EEP_TEST_OUT } else { Join-Path $env:TEMP "eep_test_out" }
+New-Item -ItemType Directory -Path $outDir -Force | Out-Null
+$shot = if ($OutFile) { $OutFile } else { Join-Path $outDir $OutName }
+$err  = Join-Path $outDir "console_auto.log"
 $prof = "$env:TEMP\eep_auto_$([guid]::NewGuid().ToString('N').Substring(0,8))"
 
 Remove-Item $shot -ErrorAction SilentlyContinue

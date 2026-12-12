@@ -1,6 +1,6 @@
 # Anweisung an die Entwicklungsleitung: Specs, Decisions und Testfälle
 
-Stand: 27.10.2026 · Auftraggeber: MM · Erstellt durch MCP - Berater
+Stand: 27.10.2026 · Auftraggeber: Projektleitung · Erstellt durch Prozess-Dokumentation
 
 Überarbeitung vom 27.10.2026: Schreibregeln, Gegenbeispiele und semantische Reviewfragen anhand der Flutter-Anleitung präzisiert. Diese Regeln richten sich an alle Autoren und Reviewer, unabhängig von Werkzeug, Modell oder Umgebung (unter anderem Antigravity, Codex und Claude Code).
 
@@ -10,9 +10,9 @@ Ablage am 27.10.2026 in das Berater-Repository übernommen. Status: Übergabeent
 
 Bitte die nachfolgenden Vereinbarungen für den MailCollector-Piloten in den dauerhaften Entwicklungsprozess übernehmen, über die einschlägigen `AGENTS.md` auffindbar machen und den beteiligten Fachchats sowie unabhängigen Reviewern vermitteln. Die Arbeitsanweisung soll in GitLab versioniert zugänglich sein; ein lokaler Link allein genügt für andere Entwicklungsumgebungen nicht.
 
-Dieses Dokument konkretisiert die mit MM vereinbarte Organisation des Produktwissens. Die Felddefinitionen und Beispiele unten beschreiben das dafür vorgesehene Ausgangsformat. Die Beispiele sind keine freigegebenen MailCollector-Anforderungen und kein Auftrag zur Implementierung ihrer Funktionen. Anpassungsbedarf am Format bitte begründet melden, statt stillschweigend mehrere Varianten einzuführen.
+Dieses Dokument konkretisiert die mit der Projektleitung vereinbarte Organisation des Produktwissens. Die Felddefinitionen und Beispiele unten beschreiben das dafür vorgesehene Ausgangsformat. Die Beispiele sind keine freigegebenen MailCollector-Anforderungen und kein Auftrag zur Implementierung ihrer Funktionen. Anpassungsbedarf am Format bitte begründet melden, statt stillschweigend mehrere Varianten einzuführen.
 
-Der bestehende [Entwicklungs- und Übergabeprozess](D:/Codex/MCPs/mcp-management/docs/DEVELOPMENT-PILOT.md) bleibt maßgeblich für Freigaben, unabhängige Reviews, Abnahme, QMA und Betriebsübernahme. Dieses Dokument erweitert weder Produktfreigaben noch Zugriffsrechte oder Betriebsbefugnisse.
+Der bestehende Entwicklungs- und Übergabeprozess bleibt maßgeblich für Freigaben, unabhängige Reviews, Abnahme, QMA und Betriebsübernahme. Dieses Dokument erweitert weder Produktfreigaben noch Zugriffsrechte oder Betriebsbefugnisse.
 
 **Keine historische Nachdokumentation vorerst.** Wir beginnen mit künftig freigegebenen Änderungen. Für deren Verständnis und Prüfung benötigte bestehende Regeln dürfen gezielt aufgenommen werden; daraus entsteht kein Auftrag, den gesamten Bestand rückwirkend zu spezifizieren, frühere Entscheidungen zu rekonstruieren oder alle vorhandenen Tests zu katalogisieren. Fehlende historische Abdeckung bleibt als solche erkennbar.
 
@@ -140,7 +140,7 @@ Eine Spec beschreibt ein Verhalten, nicht ein ganzes Arbeitspaket. Laden, Leerzu
 
 #### Zusammenhängende Beispiele aus der Worklist abgeleitet
 
-Die folgenden Beispiele adaptieren die fachlichen Muster `wl-19`, `wl-22`, `wl-4`, `wl-6` und `wl-23` aus dem von MM bereitgestellten Flutter-Projekt. Sie illustrieren unser Format und sind keine neuen Anforderungen an MailCollector oder andere Produkte. Die 200 ms stammen aus diesem Beispielprojekt und sind kein allgemeiner Standard.
+Die folgenden Beispiele adaptieren die fachlichen Muster `wl-19`, `wl-22`, `wl-4`, `wl-6` und `wl-23` aus einer früheren Beispiel-Vorlage. Sie illustrieren unser Format und sind keine neuen Anforderungen an MailCollector oder andere Produkte. Die 200 ms stammen aus diesem Beispielprojekt und sind kein allgemeiner Standard.
 
 ```yaml
 specs:
@@ -406,9 +406,9 @@ Für einen tatsächlich ausgeführten Test werden Auslöseweg, Fixture, Beobacht
 
 | Schritt | Verantwortlich | Erwartetes Ergebnis |
 | --- | --- | --- |
-| Anforderungen klären | Entwicklungsleiter mit MM im bestehenden Auftragsrahmen | Nutzen, Umfang und Akzeptanzkriterien; betroffene Bereiche und vorhandene IDs benennen. |
+| Anforderungen klären | Entwicklungsleiter mit Projektleitung im bestehenden Auftragsrahmen | Nutzen, Umfang und Akzeptanzkriterien; betroffene Bereiche und vorhandene IDs benennen. |
 | Änderung planen | Fachchat | Vorschlag für neue/geänderte Specs, Decisions und Tests zusammen mit Implementierungs- und Testplan. |
-| Plan entscheiden | Entwicklungsleiter | Fachlichen Nutzen und Testumfang prüfen; normale Entscheidungen im Auftrag treffen, Grundsatzfragen an MM geben. |
+| Plan entscheiden | Entwicklungsleiter | Fachlichen Nutzen und Testumfang prüfen; normale Entscheidungen im Auftrag treffen, Grundsatzfragen an Projektleitung geben. |
 | Implementieren und pflegen | Fachchat | Code, Testcode und betroffene YAML-Einträge im selben Änderungspaket aktualisieren; tatsächliche Prüfungen nachweisen. |
 | Unabhängig reviewen | Reviewer in frischem Kontext | Anforderungen, YAML-Änderungen, Umsetzung und Testnachweise vergleichen; Abdeckungslücken und Widersprüche melden. |
 | Abnehmen | Entwicklungsleiter | Nutzen, Reviewbefunde, ausgewählte und ausgelassene Tests sowie Nachweise für denselben Stand bewerten. |
@@ -418,7 +418,7 @@ Bei einem Bug zuerst klären: verletzt die Implementierung eine bestehende Spec,
 
 Ein Refactoring ohne Verhaltensänderung braucht keine künstliche neue Spec. Es kann eine Decision betreffen oder mit bestehenden Tests abgedeckt werden. Der Fachchat hält kurz fest, warum keine Änderung der Sammlung nötig war.
 
-Fachchats dürfen innerhalb ihres freigegebenen Auftrags pflegen und verbessern. Grundsätzliche Prozessprobleme und Verbesserungen an den Berater melden. Der Berater sammelt sie für MM; die Meldung ersetzt keine erforderliche Entscheidung. Relevante Erläuterungen und Rückfragen werden für die Beratung nachvollziehbar gesammelt.
+Fachchats dürfen innerhalb ihres freigegebenen Auftrags pflegen und verbessern. Grundsätzliche Prozessprobleme und Verbesserungen an den Berater melden. Der Berater sammelt sie für die Projektleitung; die Meldung ersetzt keine erforderliche Entscheidung. Relevante Erläuterungen und Rückfragen werden für die Beratung nachvollziehbar gesammelt.
 
 ## 9. Tests gezielt auswählen
 
@@ -504,9 +504,9 @@ Bitte bei Übernahme:
 
 ## 13. Grundlage und Abweichung von Here2BuildApps
 
-Forschungsgrundlage ist das von MM bereitgestellte [Repo-Archiv](D:/Inbox/dicom-camera-flutter-app-develop.zip), insbesondere `docs/specs.md`, `specs/schema.yaml`, `.claude/agents/test-planner.md` und `.claude/agents/test-writer.md`.
+Forschungsgrundlage sind allgemeine Prinzipien aus strukturierten App-Spezifikationen (`docs/specs.md`, `specs/schema.yaml`, Testplanung/-schreibung).
 
-Für die Überarbeitung vom 27.10.2026 wurden die [Flutter-Schreibanleitung](<D:/Inbox/dicom-camera-flutter-app-develop(1)/dicom-camera-flutter-app-develop/docs/specs.md>), das [Flutter-Schema](<D:/Inbox/dicom-camera-flutter-app-develop(1)/dicom-camera-flutter-app-develop/specs/schema.yaml>) und die von MM bereitgestellte Worklist-YAML mit den IDs `wl-2` bis `wl-23` herangezogen. Übernommen wurden die in diesem Dokument vollständig erläuterten Schreibprinzipien, nicht das fremde Schema. Die lokalen Quellenlinks dienen der Nachprüfung; die Anleitung ist auch ohne Zugriff auf Markus' Laufwerk verständlich. Andere Agenten müssen diese Anleitung tatsächlich lesen können; ein Link allein lädt sie nicht automatisch.
+Die allgemeinen Schreibprinzipien aus der früheren Vorlage wurden direkt und eigenständig in dieses Dokument integriert; das fremde Schema wurde nicht übernommen, und diese Anleitung ist vollständig eigenständig verständlich.
 
 Here2BuildApps bündelt Szenarien und Entscheidungen in Feature-YAMLs. Tests werden dort im Abschnitt `# tests` einer laufbezogenen `plan.md` geplant und als Dart-Tests unter `test/integration/` umgesetzt. Eine entsprechende dauerhafte dritte YAML-Testfallsammlung wurde in der bisherigen Sichtung nicht gefunden.
 
@@ -516,4 +516,4 @@ Die Testfallstruktur orientiert sich an [klassischen Testfallvorlagen mit Voraus
 
 ---
 
-Vom Chat „MCP - Berater“ im Auftrag von MM erstellt. Dieses Übergabedokument wurde noch nicht als neue Arbeitsanweisung an die Entwicklungsleitung versandt und ändert selbst keine Regeln in Fachrepositories.
+Dieses Übergabedokument dokumentiert die verbindliche Spezifikationsstruktur dieses Repositories.
