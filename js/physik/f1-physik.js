@@ -84,7 +84,8 @@
       platz: cfg.platz || 1,
       kiZielQuer: typeof cfg.quer === 'number' ? cfg.quer : 0,
       kiBasisQuer: typeof cfg.quer === 'number' ? cfg.quer : 0,
-      kiTempoFaktor: typeof cfg.kiTempoFaktor === 'number' ? cfg.kiTempoFaktor : 1.0
+      kiTempoFaktor: typeof cfg.kiTempoFaktor === 'number' ? cfg.kiTempoFaktor : 1.0,
+      kiStartBoostTimer: 0
     };
   }
 
@@ -394,10 +395,17 @@
     var vorausFern = strecke.punktBeiBogenlaenge(auto.s + 18.0);
     var maxKruemmung = Math.max(Math.abs(vorausNah.kruemmung), Math.abs(vorausFern.kruemmung));
 
-    // Extremes Renntempo auf Geraden (~660-700 km/h) und sportlich durch Kurven
-    var zielV = MAX_V * 1.00 * auto.kiTempoFaktor;
+    if (ampel && ampel.phase === 'go') {
+      auto.kiStartBoostTimer = 0;
+    }
+    auto.kiStartBoostTimer = 0;
+    auto.boostAktiv = false;
+    auto.fluegelOffen = false;
+
+    // Faires, geschmeidiges Renntempo (~630-672 km/h auf Geraden, ruhig durch Kurven)
+    var zielV = MAX_V * 0.96 * auto.kiTempoFaktor;
     if (maxKruemmung > 0.018) {
-      zielV = clamp(6.0 / Math.sqrt(maxKruemmung), 21.0, MAX_V * 0.96) * auto.kiTempoFaktor;
+      zielV = clamp(5.8 / Math.sqrt(maxKruemmung), 20.5, MAX_V * 0.94) * auto.kiTempoFaktor;
     }
     if (auto.zielErreicht) zielV = Math.min(zielV, 14.0);
 
@@ -421,10 +429,10 @@
     auto.kiZielQuer += (targetQuer - auto.kiZielQuer) * Math.min(1, 3.2 * step);
 
     if (auto.v < zielV) {
-      auto.v = Math.min(zielV, auto.v + 34.0 * step);
+      auto.v = Math.min(zielV, auto.v + 32.0 * step);
       auto.bremsGluehen = Math.max(0, auto.bremsGluehen - 3.0 * step);
     } else {
-      auto.v = Math.max(zielV, auto.v - 42.0 * step);
+      auto.v = Math.max(zielV, auto.v - 40.0 * step);
       auto.bremsGluehen = Math.min(1.0, auto.bremsGluehen + 4.0 * step);
     }
 

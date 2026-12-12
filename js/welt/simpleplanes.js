@@ -21,7 +21,8 @@
       { id: 'wright',    name: 'Wright Isles',   cx: -220.0, cz: 212.0, rx: 46.0, rz: 42.0 },
       { id: 'krakabloa', name: 'Krakabloa',      cx:  -95.0, cz: 300.0, rx: 38.0, rz: 34.0 },
       { id: 'yeager',    name: 'Yeager Island',  cx: -285.0, cz: 300.0, rx: 30.0, rz: 28.0 },
-      { id: 'snowstone', name: 'Snowstone',      cx: -205.0, cz: 315.0, rx: 22.0, rz: 16.0 }
+      { id: 'snowstone', name: 'Snowstone',      cx: -205.0, cz: 315.0, rx: 22.0, rz: 16.0 },
+      { id: 'stunt',     name: 'Stunt Island',   cx: -178.0, cz: 268.0, rx: 34.0, rz: 26.0 }
     ],
     pisten: [
       { id: 'wright-airport', name: 'Wright Airport', xMin: -252, xMax: -184, zMin: 188, zMax: 204, hoehe: 0.30 },
@@ -34,6 +35,7 @@
     felsbogen: { x: -112.0, y: 11.0, z: 296.0 },
     skyParkBruecke: { x: -239.0, y: 9.5, z: 224.0 },
     leuchtturm: { x: -264.0, z: 282.0 },
+    stuntBruecke: { xMin: -194.0, xMax: -182.0, zMin: 240.0, zMax: 254.0, hoehe: 0.35 },
     teleportSimplePlanes: { x: -236.0, y: 0.35, z: 210.0, rotY: -90 }
   };
 
@@ -118,6 +120,10 @@
       var nd = Math.sqrt(dx * dx + dz * dz);
       if (nd <= 1.0) return { insel: ins, normDist: nd };
     }
+    var br = KONFIG.stuntBruecke;
+    if (br && x >= br.xMin && x <= br.xMax && z >= br.zMin && z <= br.zMax) {
+      return { insel: { id: 'stunt-bruecke', name: 'Stunt-Brücke' }, normDist: 0.5 };
+    }
     return null;
   }
 
@@ -138,6 +144,9 @@
 
     var piste = findePisteBei(x, z);
     if (piste) return piste.hoehe;
+
+    var br = KONFIG.stuntBruecke;
+    if (br && x >= br.xMin && x <= br.xMax && z >= br.zMin && z <= br.zMax) return br.hoehe;
 
     var h = KONFIG.basisHoehe;
     if (info.normDist > 0.90) {

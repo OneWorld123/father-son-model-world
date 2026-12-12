@@ -75,7 +75,7 @@ specs:
       - Die Rennstrecke auf der Italien-Insel ist aktiv.
     when: Der Rennbetrieb läuft oder gestartet wird.
     then:
-      - Drei computergesteuerte F1-Gegner (Ferrari #16 in Rot, McLaren #4 in Papaya-Orange und Aston Martin #14 in Smaragdgrün) fahren eigenständig und konkurrenzfähig im Uhrzeigersinn über den Rundkurs (auf Geraden bis über 660 km/h).
+      - Drei computergesteuerte F1-Gegner (Ferrari #16 in Rot, McLaren #4 in Papaya-Orange und Aston Martin #14 in Smaragdgrün) fahren eigenständig und fair im Uhrzeigersinn über den Rundkurs (auf Geraden bis ca. 670 km/h), sodass der Spieler mit Überhol-Boost [Shift] spannende Zweikämpfe gewinnt.
       - Vor engen Kurven, den S-Kurven und der Haarnadel bremsen die Computer-Gegner selbstständig ab und halten Überholabstand zu vorausfahrenden Wagen.
       - Das HUD zeigt fortlaufend die aktuelle Platzierung von P1/4 bis P4/4 auf Basis von gefahrener Rundenzahl und Streckenposition.
     why: Gemeinsame Zweikämpfe gegen bekannte F1-Teams machen die Strecke lebendig.

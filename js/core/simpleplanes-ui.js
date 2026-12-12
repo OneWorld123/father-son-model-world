@@ -202,7 +202,7 @@
   // --------------------------------------------------------------------------
   function initialisiereMusikPlayer() {
     if (typeof document === 'undefined' || state.ytApiGeladen) return;
-    if (typeof window !== 'undefined' && window.location && /(italientest|f1test|simpleplanestest)=1/.test(window.location.search || '')) return;
+    if (typeof window !== 'undefined' && window.location && /(italientest|f1test|simpleplanestest|stuntparktest)=1/.test(window.location.search || '')) return;
     state.ytApiGeladen = true;
 
     var wrap = document.createElement('div');
@@ -233,9 +233,10 @@
   function aktualisiereMusik(deltaSec) {
     if (!EEP.simpleplanes) return;
     var p = (window.EEP.aktiveKamera === 11 && EEP.stuntflugUI) ? EEP.stuntflugUI.getFliegerPos()
+      : ((window.EEP.aktiveKamera === 12 && EEP.stuntparkUI) ? EEP.stuntparkUI.getBuggyPos()
       : ((window.EEP.aktiveKamera === 8 && EEP.autoComp) ? EEP.autoComp.el.object3D.position
-      : ((EEP.laraComp && (window.EEP.aktiveKamera === 1 || window.EEP.aktiveKamera === 4 || window.EEP.aktiveKamera === 9)) ? EEP.laraComp.el.object3D.position : { x: -999, z: -999 }));
-    var imGebiet = EEP.simpleplanes.istInGebiet(p.x, p.z) || window.EEP.aktiveKamera === 11;
+      : ((EEP.laraComp && (window.EEP.aktiveKamera === 1 || window.EEP.aktiveKamera === 4 || window.EEP.aktiveKamera === 9)) ? EEP.laraComp.el.object3D.position : { x: -999, z: -999 })));
+    var imGebiet = EEP.simpleplanes.istInGebiet(p.x, p.z) || window.EEP.aktiveKamera === 11 || window.EEP.aktiveKamera === 12;
     var z = EEP.simpleplanes.aktualisiereMusik(deltaSec, imGebiet, window.EEP.soundAktiv !== false);
 
     if (z.musikSpielt && !state.ytApiGeladen) initialisiereMusikPlayer();

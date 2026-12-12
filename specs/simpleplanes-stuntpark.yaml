@@ -1,0 +1,115 @@
+schema_version: 1
+area: simpleplanes-stuntpark
+title: SimplePlanes Auto-Stuntpark (Stunt Island) – Echter 360°-Looping, Rocket-Buggy, Sprungschanze, Steilkurve, Riesen-Wippe und 10 Kegel
+
+specs:
+  - id: s-simpleplanes-stuntpark-001
+    title: Stunt Island mit Stunt-Brücke zu den Wright Isles
+    given:
+      - Das SimplePlanes-Archipel ist im Südwest-Ozean geladen.
+    when: Der Spieler über die Stunt-Brücke südlich von Sky Park City fährt oder im Rocket-Buggy startet.
+    then:
+      - Zwischen X = -212..-144 und Z = +242..+294 liegt die eigens befestigte Stunt-Insel (Stunt Island) ohne Überschneidung mit Wright Airport, USS Tiny, Krakabloa, Yeager oder Snowstone.
+      - Eine befahrbare Stunt-Brücke (X = -194..-182, Z = +240..+254) verbindet Stunt Island sicher mit Wright Isles.
+      - Leuchtende Randbegrenzungen fangen den Buggy sanft an den Inselkanten ab, sodass er nicht versehentlich ins Meer fällt.
+    why: Der Auto-Stuntpark soll direkt ins SimplePlanes-Archipel eingebettet und nahtlos mit den Inseln verbunden sein.
+
+  - id: s-simpleplanes-stuntpark-002
+    title: Echter 360°-Looping mit Turbo-Boost-Pad und Überkopf-Kamera
+    given:
+      - Der Rocket-Buggy steht auf der Stunt-Arena vor dem Turbo-Boost-Pad in Richtung Osten.
+    when: Der Spieler durch das leuchtende Boost-Pad (oder mit Raketen-Boost [Shift]) bei mindestens ~115 km/h in den 360°-Looping fährt.
+    then:
+      - Das Turbo-Boost-Pad beschleunigt den Buggy automatisch auf Looping-Geschwindigkeit und lädt die Boost-Batterie auf.
+      - Der Buggy fährt entlang des 9,5 m hohen Radius-Helix-Loopings komplett bis auf 19,3 m Scheitelhöhe über Kopf (180°) und kommt sicher auf der Spur wieder heraus.
+      - Die Verfolgerkamera neigt sich sanft mit dem Fahrzeug über Kopf, der Looping-Zähler steigt um 1 und ein Erfolgsbanner erscheint.
+    why: Der Sohn wünschte ausdrücklich einen echten Auto-Looping im SimplePlanes-Stuntpark.
+
+  - id: s-simpleplanes-stuntpark-003
+    title: Sprungschanze mit Stunt-Ring, 35°-Steilkurve, Riesen-Wippe und 10 Kegel
+    given:
+      - Der Rocket-Buggy fährt frei über die Stunt-Arena.
+    when: Der Spieler über die Schanze springt, die Steilkurve befährt, über die Riesen-Wippe rollt oder in die 10 Kegel rast.
+    then:
+      - Die Sprungschanze katapultiert den Buggy in die Luft durch einen leuchtenden Stunt-Ring und misst die Sprungweite in Metern.
+      - In der 35°-Steilkurve neigt sich das Fahrzeug schräg zur Kurvenwand und gewinnt sicheren Kurvenhalt.
+      - Auf der Riesen-Wippe kippt das Wippenbrett physikalisch entsprechend der Fahrzeugposition und ermöglicht Balance oder Absprünge.
+      - Alle 10 Riesen-Kegel lassen sich umfahren (mit Strike-Meldung bei 10/10) und per [R] wieder aufstellen.
+    why: Abwechslungsreiche Stunt-Attraktionen machen die Stunt-Arena über den Looping hinaus lange spannend.
+
+  - id: s-simpleplanes-stuntpark-004
+    title: SimplePlanes Rocket-Buggy im dedizierten Modus 12 (100 Prozent waffenfrei)
+    given:
+      - Die 3D-Welt ist aktiv.
+    when: Der Spieler [+] drückt oder auf "🏎️ Stunt-Buggy [+]" im Cockpit-Panel klickt.
+    then:
+      - Der Neon-Orange/Schwarz/Cyan-farbene Rocket-Buggy mit Überrollkäfig, breiten Stuntreifen und Heckspoiler (100 Prozent waffenfrei) steht fahrbereit auf Stunt Island.
+      - Lara Croft sitzt mit Stunt-Helm am Steuer; in der Cockpit-Kamera [C] werden Helm und Kopf für freie Sicht ausgeblendet.
+      - Mit [Shift] zündet die blaue Raketen-Boost-Flamme bis 265 km/h; [Leertaste] löst Handbremse/Drift aus; [Enter] lässt Lara direkt auf Stunt Island aussteigen.
+    why: Option B bringt ein eigens auf Loopings und Sprünge abgestimmtes Stuntfahrzeug, ohne die bestehenden G-Klassen zu verändern.
+
+  - id: s-simpleplanes-stuntpark-005
+    title: Sauberes Stuntpark-HUD ohne Überlappung und Erhalt der Fahrzeuganzahl
+    given:
+      - Der Spieler befindet sich im Rocket-Buggy-Modus 12.
+    when: HUD-Elemente und Kameramodi umgeschaltet werden.
+    then:
+      - Am unteren Bildschirmrand erscheint ausschließlich das Stuntpark-HUD mit Tempo, Boost, Loopings, Max-Sprungweite und Kegel-Zähler; das obere Cockpit-Panel bleibt kompakt oben.
+      - Fremde Leisten (Alpen/Schneewelt, F1, SimplePlane-Flieger, Pyramide) bleiben im Modus 12 vollständig ausgeblendet.
+      - Im globalen Straßenfahrzeug-Bestand verbleiben unverändert genau zwei Mercedes G-Klassen.
+    why: Verhindert HUD-Kollisionen und sichert die Architektur-Invarianten.
+
+decisions:
+  - id: d-simpleplanes-stuntpark-001
+    title: Dedizierter Kameramodus 12 für den Rocket-Buggy statt Eingriff in EEP.autos
+    status: accepted
+    specs: [s-simpleplanes-stuntpark-004, s-simpleplanes-stuntpark-005]
+    decision: Der Rocket-Buggy nutzt Kameramodus 12 und bleibt vom bestehenden window.EEP.autos-Bestand (genau 2 G-Klassen) getrennt. Beim Aussteigen stellt der Kamera-1-Wrapper von SimplePlanes Laras Position auf Stunt Island sicher.
+    why: Erhält die Bestands-Invariante im Architekturtest und vermeidet Änderungen an baukasten.js.
+
+  - id: d-simpleplanes-stuntpark-002
+    title: Pure Stuntauto-Physik getrennt von 3D-Arena und HUD
+    status: accepted
+    specs: [s-simpleplanes-stuntpark-002, s-simpleplanes-stuntpark-003, s-simpleplanes-stuntpark-004]
+    decision: js/physik/stuntauto-physik.js berechnet Buggy-Fahrt, Boost-Pad, 360°-Helix-Looping, Sprungschanze, Steilkurve, Wippe und 10 Kegel ohne DOM-, Three.js- oder A-Frame-Zugriffe; js/core/stuntpark-ui.js kümmert sich um 3D-Meshes, Überkopf-Kamera, Lara-Helm, WebAudio und HUD.
+    why: Garantiert < 800 Zeilen pro Modul sowie deterministische Headless-Tests.
+
+tests:
+  - id: t-simpleplanes-stuntpark-001
+    title: 360°-Looping, Schanzensprung, Wippe und Kegel im Stuntpark prüfen
+    specs: [s-simpleplanes-stuntpark-001, s-simpleplanes-stuntpark-002, s-simpleplanes-stuntpark-003]
+    suites: [smoke, regression]
+    areas: [simpleplanes-stuntpark]
+    risk: high
+    requires: [local-http-server, headless-edge-webgl]
+    preconditions:
+      - welt.html ist mit dem Parameter stuntparktest=1 geladen.
+    steps:
+      - action: Den Rocket-Buggy mit Vollgas über das Boost-Pad in den 360°-Looping simulieren.
+        expected:
+          - Der Buggy erreicht über 15 m Scheitelhöhe über Kopf und schließt den Looping vollständig ab, sodass der Looping-Zähler auf mindestens 1 steigt.
+      - action: Den Buggy über die Sprungschanze, auf die Riesen-Wippe und durch alle 10 Kegel lenken.
+        expected:
+          - Nach dem Schanzensprung steigt die gemessene Sprungweite über 3 Meter.
+          - Auf der Riesen-Wippe neigt sich das Brett sichtbar um mehr als 0,08 rad.
+          - Nach dem Durchfahren der Kegel-Aufstellung sind Kegel umgestoßen.
+    cleanup: []
+
+  - id: t-simpleplanes-stuntpark-002
+    title: Rocket-Buggy Einstieg mit Lara-Helm, Ausstieg auf Stunt Island und Bestands-Invariante prüfen
+    specs: [s-simpleplanes-stuntpark-004, s-simpleplanes-stuntpark-005]
+    suites: [regression]
+    areas: [simpleplanes-stuntpark]
+    risk: high
+    requires: [local-http-server, headless-edge-webgl]
+    preconditions:
+      - welt.html ist mit dem Parameter stuntparktest=1 geladen.
+    steps:
+      - action: Über [+] bzw. die Stuntpark-Einstiegsfunktion in Modus 12 wechseln und zwischen Verfolger- und Cockpit-Kamera umschalten.
+        expected:
+          - Lara trägt im Verfolger-Modus den Stunt-Helm; in der Cockpit-Kamera sind Kopf und Helm ausgeblendet.
+          - Genau zwei G-Klassen bleiben im globalen Straßenfahrzeug-Bestand erhalten.
+      - action: Ausstieg per [Enter]-Funktion auslösen.
+        expected:
+          - Lara steht sicher auf Stunt Island innerhalb des SimplePlanes-Archipels.
+    cleanup: []

@@ -6,7 +6,7 @@
 [![Engine: Three.js r128 | A-Frame](https://img.shields.io/badge/Engine-Three.js%20r128%20%7C%20A--Frame-black?logo=three.js&logoColor=white)](https://threejs.org)
 [![Rendering: WebGL 2.0 PBR](https://img.shields.io/badge/Rendering-WebGL%202.0%20PBR-orange?logo=webgl&logoColor=white)](https://get.webgl.org/)
 [![Architektur: Modular (< 800 Zeilen)](https://img.shields.io/badge/Architektur-Modular%20%3C%20800%20Zeilen-blueviolet)](#architektur--modulstruktur-js)
-[![Specs: 17 Bereiche | 100 Specs](https://img.shields.io/badge/Specs-17%20Bereiche%20%7C%20100%20Specs-brightgreen)](#fachliche-spezifikationen--produktwissen-specsyaml)
+[![Specs: 18 Bereiche | 105 Specs](https://img.shields.io/badge/Specs-18%20Bereiche%20%7C%20105%20Specs-brightgreen)](#fachliche-spezifikationen--produktwissen-specsyaml)
 [![Tests: Headless Edge PASS](https://img.shields.io/badge/Tests-Headless%20Edge%20PASS-success)](#tests--automatisierte-qualitätssicherung)
 [![Agent: Google Antigravity](https://img.shields.io/badge/Agent-Google%20Antigravity-orange?logo=google&logoColor=white)](https://antigravity.google)
 [![Waffenfrei: 100% Kinderfreundlich](https://img.shields.io/badge/Waffenfrei-100%25%20Kinderfreundlich-ff69b4)](#überblick--kernfeatures)
@@ -112,6 +112,10 @@ flowchart TD
 
 ![SimplePlanes-Archipel mit Wasserflugzeug, Lara Croft, Stunt-Ringen, Krakabloa und USS Tiny](docs/screenshots/simpleplanes-archipel.png)
 
+* **Auto-Stuntpark auf Stunt Island (`[+]`):** Über die Stunt-Brücke erreicht man den eigenen **Auto-Stuntpark** mit **Turbo-Boost-Pad**, **echtem 360°-Looping über Kopf**, **Doppel-Sprungschanze** + Stunt-Ring, **35°-Steilkurve**, **Riesen-Wippe** und **10 umfahrbaren Riesen-Kegeln** – gefahren mit dem Neon-Orange **Rocket-Buggy**.
+
+![SimplePlanes Stunt Island mit 360°-Looping und Neon-Orange Rocket-Buggy](docs/screenshots/simpleplanes-stuntpark.png)
+
 ---
 
 ## Fahrzeuge, Züge, Flugzeuge, Schiffe & Avatare
@@ -171,8 +175,12 @@ flowchart TD
 | `[9]` | **Lara Croft (Ägypten)** – Vor den Toren der Pyramide |
 | `[0]` | **Mercedes F1 #12 Antonelli** – Formel-1-Cockpit & Rennen auf der Italien-Insel |
 | `[-]` | **SimplePlanes Stunt-Flieger** – Wasserflugzeug & Archipel-Flug (4 Modelle, 100 % waffenfrei) |
+| `[+]` | **SimplePlanes Rocket-Buggy** – Auto-Stuntpark mit 360°-Looping, Schanze, Wippe & 10 Kegeln |
 
 ### Fahrzeug- & Bewegungssteuerung
+* **SimplePlanes Rocket-Buggy (Stunt Island, Modus `12`):**
+  * `[W]` / `[↑]` Vollgas (bis `185 km/h`) &nbsp;|&nbsp; `[S]` / `[↓]` Bremse & Rückwärts &nbsp;|&nbsp; `[A]`/`[D]` bzw. `[←]`/`[→]` Lenken
+  * `[Shift]` Raketen-Boost (bis `265 km/h` für den 360°-Looping) &nbsp;|&nbsp; `[Leertaste]` Handbremse/Drift &nbsp;|&nbsp; `[C]` Kamera (Verfolger mit Überkopf-Drehung / Cockpit / Action) &nbsp;|&nbsp; `[R]` Reset & Kegel aufstellen &nbsp;|&nbsp; `[Enter]` Aussteigen auf Stunt Island
 * **SimplePlanes-Flieger (Archipel, Modus `11`):**
   * `[W]` / `[S]` Schub erhöhen / verringern &nbsp;|&nbsp; `[↑]` / `[↓]` / `[←]` / `[→]` (bzw. `[A]`/`[D]`) Steigen, Sinken & Rollen &nbsp;|&nbsp; `[Q]` / `[E]` Seitenruder
   * `[Shift]` Nachbrenner-/Boost &nbsp;|&nbsp; `[K]` Rauchspur ein/aus &nbsp;|&nbsp; `[T]` Flugzeugmodell wechseln &nbsp;|&nbsp; `[C]` Kamera (Verfolger / Cockpit / Kino) &nbsp;|&nbsp; `[R]` Reset auf Wright Airport &nbsp;|&nbsp; `[Enter]` Aussteigen
@@ -303,6 +311,7 @@ Das Repository arbeitet streng nach dem **Spec-First-Prinzip** (dokumentiert in 
 | **[`specs/pyramid-chamber.yaml`](specs/pyramid-chamber.yaml)** | Tomb-Raider-Schatzkammer, Skarabäus-Schalter, Steintor, Tempelmusik |
 | **[`specs/ship-airplane-controls.yaml`](specs/ship-airplane-controls.yaml)** | Steuerbare Autofähre (Mein Schiff), Ruder/Schraube, Flughafen & Runway |
 | **[`specs/simpleplanes-world.yaml`](specs/simpleplanes-world.yaml)** | SimplePlanes-Archipel (4 Inseln), USS Tiny Flugzeugträger, 4 Stunt-Flugzeuge & 10 Ringe |
+| **[`specs/simpleplanes-stuntpark.yaml`](specs/simpleplanes-stuntpark.yaml)** | Stunt Island, 360°-Looping, Rocket-Buggy (Modus 12), Schanze, Steilkurve, Wippe & Kegel |
 | **[`specs/snow-world.yaml`](specs/snow-world.yaml)** | Magische Schneewelt, Winterwetter, Skilift, Eisbögen und Schwarzblende |
 | **[`specs/vehicle-transport.yaml`](specs/vehicle-transport.yaml)** | Autoverladung auf Flachwagen & Fähre via Laderampen, Innenraum-Begehung |
 | **[`specs/world-collisions.yaml`](specs/world-collisions.yaml)** | 8m Spatial Hash Kollisionsgitter und kontinuierliche Geländehöhen |
@@ -334,6 +343,9 @@ powershell -ExecutionPolicy Bypass -File .\test_auto.ps1 -Query "f1test=1" -OutN
 
 # 7. SimplePlanes-Archipel, Wasserflugzeug, USS Tiny & Lara-Helm:
 powershell -ExecutionPolicy Bypass -File .\test_auto.ps1 -Query "simpleplanestest=1" -OutName "screenshot_simpleplanes.png" -WaitSeconds 3
+
+# 8. SimplePlanes Auto-Stuntpark, 360°-Looping & Rocket-Buggy:
+powershell -ExecutionPolicy Bypass -File .\test_auto.ps1 -Query "stuntparktest=1" -OutName "screenshot_stuntpark.png" -WaitSeconds 2
 ```
 
 ---
@@ -345,13 +357,13 @@ powershell -ExecutionPolicy Bypass -File .\test_auto.ps1 -Query "simpleplanestes
 | **[`welt.html`](welt.html)** | **Haupt-Szene:** Die lebendige 3D-Modellbahn- und Abenteuer-Welt. |
 | **[`README.md`](README.md)** | Dieses Dokument (Projektübersicht, Schnellstart, Steuerung, Architektur). |
 | **[`.agents/rules/eep.md`](.agents/rules/eep.md)** | Verbindliche Entwicklungs- und Architekturregeln für alle KI-Agenten. |
-| **[`validate_specs.ps1`](validate_specs.ps1)** | Automatischer Validierer für alle 17 Spezifikationsdateien unter `specs/`. |
+| **[`validate_specs.ps1`](validate_specs.ps1)** | Automatischer Validierer für alle 18 Spezifikationsdateien unter `specs/`. |
 | **[`test_auto.ps1`](test_auto.ps1)** | Headless-Edge Testrunner mit echtem WebGL, GPU-Logs und Screenshot-Erzeugung. |
 | **[`baukasten.js`](baukasten.js)** | A-Frame Kernkomponenten für Gleise, Züge und Landschaft (eingefroren). |
-| **[`js/core/`](js/core/)** | View- und HUD-Brücken (`simpleplanes-ui`, `stuntflug-ui`, `f1-ui`, `italien-ui`, `italien-wahrzeichen-ui`, `alpenvorland-ui`, `schneewelt-ui`, `pyramiden-ui`, `flug-transport-ui`, `perf-lod`). |
+| **[`js/core/`](js/core/)** | View- und HUD-Brücken (`stuntpark-ui`, `simpleplanes-ui`, `stuntflug-ui`, `f1-ui`, `italien-ui`, `italien-wahrzeichen-ui`, `alpenvorland-ui`, `schneewelt-ui`, `pyramiden-ui`, `flug-transport-ui`, `perf-lod`). |
 | **[`js/welt/`](js/welt/)** | Reine Domänenlogik (`simpleplanes`, `italien`, `rennstrecke`, `alpenvorland`, `schneewelt`, `mexiko`, `pyramiden-kammer`, `fahrzeug-transport`, `welt-karte`). |
-| **[`js/physik/`](js/physik/)** | Reine Physik-Engines (`stuntflug-physik`, `f1-physik`, `fahrzeug-physik`, `flug-physik`, `kollision`, `schaden`). |
-| **[`specs/`](specs/)** | Formale Spezifikationen (17 Dateien, 100 Specs, 49 Decisions, 36 Tests). |
+| **[`js/physik/`](js/physik/)** | Reine Physik-Engines (`stuntauto-physik`, `stuntflug-physik`, `f1-physik`, `fahrzeug-physik`, `flug-physik`, `kollision`, `schaden`). |
+| **[`specs/`](specs/)** | Formale Spezifikationen (18 Dateien, 105 Specs, 51 Decisions, 38 Tests). |
 | **[`docs/`](docs/)** | Ausführliche Dokumentation ([`specs-decisions-tests.md`](docs/specs-decisions-tests.md)) und Bildmaterial ([`docs/screenshots/`](docs/screenshots/)). |
 | **[`models/`](models/)** | 3D-GLTF-Modelle (Kenney Train Kit, City Kit, Sächsische Schmalspurmodelle). |
 | **[`sounds/`](sounds/)** | Audio-Dateien und Klangeffekte für Lokomotiven, Glocken und Umwelt. |

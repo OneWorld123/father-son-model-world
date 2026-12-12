@@ -231,7 +231,8 @@
     } else {
       if (helm) helm.visible = false;
       var anderFzg = (window.EEP.aktiveKamera === 2 || window.EEP.aktiveKamera === 3 ||
-        window.EEP.aktiveKamera === 5 || window.EEP.aktiveKamera === 6 || window.EEP.aktiveKamera === 8);
+        window.EEP.aktiveKamera === 5 || window.EEP.aktiveKamera === 6 || window.EEP.aktiveKamera === 8 ||
+        window.EEP.aktiveKamera === 11 || window.EEP.aktiveKamera === 12);
       if (!anderFzg) {
         if (lara.pelvisGroup) lara.pelvisGroup.position.y = 0.94;
         if (lara.headGroup) { lara.headGroup.visible = true; lara.headGroup.rotation.y = 0; }
@@ -533,7 +534,7 @@
       if (f1State.bannerEl) f1State.bannerEl.style.display = 'none';
       if (f1State.hudWarAktiv) {
         f1State.hudWarAktiv = false;
-        if (cockpit && window.EEP.aktiveKamera !== 8 && window.EEP.aktiveKamera !== 11) cockpit.classList.remove('auto-modus-oben');
+        if (cockpit && window.EEP.aktiveKamera !== 8 && window.EEP.aktiveKamera !== 11 && window.EEP.aktiveKamera !== 12) cockpit.classList.remove('auto-modus-oben');
       }
       return;
     }
