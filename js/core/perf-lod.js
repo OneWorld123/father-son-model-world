@@ -345,7 +345,7 @@
       // Kamera-Far anpassen (Mindestens 1500m für Großlandschaften wie Alpen/Grand Canyon/Pyramiden)
       var camEl = sceneEl.querySelector('#haupt-kamera');
       if (camEl) {
-        var camFar = Math.max(stufe.far, 1500);
+        var camFar = Math.max(stufe.far, 2200);
         camEl.setAttribute('far', String(camFar));
         var camObj = camEl.getObject3D && camEl.getObject3D('camera');
         if (camObj) {

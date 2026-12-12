@@ -156,21 +156,25 @@
       }
     }
 
-    // Wasser- & Inselboden-Kontakt
+    // Wasser- & Inselboden-Kontakt (SimplePlanes-Archipel + neue Bandit-Rallye-Insel)
     var insel = spWelt && spWelt.findeInselBei(f.x, f.z);
+    var br = EEP.banditRallye;
+    var aufBandit = !insel && br && br.istAufInsel(f.x, f.z);
     f.aufWasser = false;
     f.aufBoden = false;
 
     if (!f.aufDeck) {
-      if (insel && spWelt) {
-        var bodenY = spWelt.getTerrainHeight(f.x, f.z);
+      if ((insel && spWelt) || aufBandit) {
+        var bodenY = aufBandit ? br.getTerrainHeight(f.x, f.z) : spWelt.getTerrainHeight(f.x, f.z);
         if (f.y <= bodenY + 0.85) {
           f.y = bodenY + 0.85;
           f.aufBoden = true;
           if (f.pitch < 0) f.pitch = 0.0;
-          var rm = spWelt.konfig.rampe;
-          if (f.x >= rm.xMin && f.x <= rm.xMax && f.z >= rm.zMin && f.z <= rm.zMax && f.v > 4.0) {
-            f.pitch = Math.max(f.pitch, 0.30);
+          if (insel && spWelt) {
+            var rm = spWelt.konfig.rampe;
+            if (f.x >= rm.xMin && f.x <= rm.xMax && f.z >= rm.zMin && f.z <= rm.zMax && f.v > 4.0) {
+              f.pitch = Math.max(f.pitch, 0.30);
+            }
           }
         }
       } else if (f.y <= 0.85) {

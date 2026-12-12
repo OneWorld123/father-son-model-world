@@ -1,0 +1,108 @@
+schema_version: 1
+area: bandit-rallye-island
+title: Bandit Airport & Bergische Rallye-Insel – Eigene Gebirgsinsel, lange Landebahn, blaue Rallye-Piste, 4x4 Rallye-Flitzer & 2 KI-Gegner
+
+specs:
+  - id: s-bandit-rallye-001
+    title: Lage und Geographie der Bandit-Rallye-Insel westlich vom SimplePlanes-Archipel
+    given:
+      - Die Weltansicht ist geöffnet.
+    when: Der Spieler westlich von Wright Isles und Yeager Island in den Ozeanbereich X = -495..-355 und Z = +155..+300 fliegt oder per Schnellreise wechselt.
+    then:
+      - Im Ozean liegt eine eigenständige, 140 m x 145 m große Insel mit abgerundeter Nordwest-Landzunge, einer bis zu 26 m hohen Berglandschaft in Mitte und Osten sowie einer geschwungenen Küstenbucht rechts unten.
+      - Die Insel berührt keine bestehenden Kontinente oder Inseln und trägt Spielfigur, Flugzeuge sowie Rallyefahrzeuge sicher ohne Durchfallen ins Wasser.
+    why: Der Sohn wünschte ausdrücklich eine eigene große Insel nach seiner Handzeichnung mit viel Platz für Berge und Rallyepisten.
+
+  - id: s-bandit-rallye-002
+    title: Langer Bandit Airport mit gestrichelter Landebahn für alle Flugzeuge
+    given:
+      - Die Bandit-Rallye-Insel ist geladen.
+    when: Ein Flugzeug des SimplePlanes-Archipels (Wasserflugzeug, Stunt-Propeller, Turbo-Jet oder Mega-Segler) auf der Westseite der Insel landet oder startet.
+    then:
+      - Eine 84 m lange, eben befestigte Start- und Landebahn (X = -478..-464, Z = +184..+268) mit gestrichelter weißer Mittellinie, Tower, Hangar, Windsack und beidseitigen Schildern erstreckt sich in Nord-Süd-Richtung.
+      - Alle SimplePlanes-Flieger erkennen die Insel samt Landebahn als tragenden Untergrund zum sicheren Landen und Starten.
+    why: Die Landebahn links im Bild verbindet das Fliegen im Archipel nahtlos mit den Berg-Rallyes.
+
+  - id: s-bandit-rallye-003
+    title: Bergische Rallye-Piste mit blauen Richtungspfeilen und 8 Checkpoints
+    given:
+      - Der Spieler befindet sich auf der Rallye-Insel.
+    when: Die Berg- und Schotter-Rallyestrecke durch die Täler, über die Berge und entlang der Küstenbucht befahren wird.
+    then:
+      - Die geschlossene Rallyepiste schlängelt sich in Serpentinen durch die Berglandschaft und ist gut sichtbar mit leuchtenden blauen Richtungspfeilen markiert.
+      - Acht nummerierte Rallye-Checkpoints sowie eine Holzbrücke über eine Gebirgsschlucht messen Runden und Zeiten und wechseln beim Durchfahren von Blau auf Grün.
+    why: Die markante blaue Pfeilpiste der Zeichnung sorgt für klare Orientierung und spannendes Rallye-Tempo.
+
+  - id: s-bandit-rallye-004
+    title: Blau-Gelber 4x4 Rallye-Flitzer im Modus 13 und Lara mit Rallye-Helm
+    given:
+      - Die 3D-Welt ist aktiv.
+    when: Der Spieler [#] drückt oder auf den Cockpit-Knopf "🏁 Rallye [#]" klickt.
+    then:
+      - Der neue 4x4 Rallye-Flitzer in Blau/Gelb (100 Prozent waffenfrei) mit vier Zusatzscheinwerfern, Dachhutze, Heckspoiler und Schotter-Staubspur steht an der Startlinie bereit.
+      - Lara Croft sitzt mit Rallye-Helm am Steuer; in der Cockpit-Perspektive [C] wird der Helm für freie Sicht ausgeblendet.
+      - Mit [Shift] aktiviert der Spieler den Turbo-Boost bis 245 km/h; mit [Leertaste] folgt ein Rallye-Drift; mit [Enter] steigt Lara direkt auf der Rallye-Insel aus.
+    why: Option A (4x4 Rallye-Flitzer) liefert echtes Schotter- und Berg-Feeling passend zu den Serpentinen.
+
+  - id: s-bandit-rallye-005
+    title: Zwei KI-Rallye-Gegner, Live-Platzierung und sauberes HUD ohne Bestandsänderung
+    given:
+      - Das Berg-Rallye-Rennen in Modus 13 läuft.
+    when: Das Rallye-Rennen gegen die Computer-Gegner gefahren wird.
+    then:
+      - Zwei eigenständige KI-Rallye-Wagen (Rot-Weiß #2 und Grün-Weiß #3) folgen der Bergpiste mit angepasster Kurvengeschwindigkeit und überholen sauber.
+      - Das HUD zeigt Tempo, Boost, Platzierung (P1/3 bis P3/3), Runde, Checkpoints und Zeit sauber unten ohne Überlappung mit anderen Leisten an.
+      - Im globalen Straßenfahrzeug-Bestand verbleiben unverändert genau zwei Mercedes G-Klassen.
+    why: Ein direktes Rennen gegen 2 Gegner macht die Bergpiste lebendig und wahrt alle Architektur-Regeln.
+
+decisions:
+  - id: d-bandit-rallye-001
+    title: Dedizierter Kameramodus 13 ohne Eingriff in EEP.autos oder baukasten.js
+    status: accepted
+    specs: [s-bandit-rallye-004, s-bandit-rallye-005]
+    decision: Die Rallye-Ansicht erhält einen eigenen Kameramodus 13 und berührt weder baukasten.js noch window.EEP.autos. Beim Ausstieg bleibt Lara per Kamera-1-Wrapper sicher auf der Bandit-Insel.
+    why: Bewahrt die Architekturtest-Invariante von exakt zwei G-Klassen und hält bestehende Kontinente sauber getrennt.
+
+  - id: d-bandit-rallye-002
+    title: Trennung von Topographie/Kurs, Rallye-Physik und 3D-Ansicht
+    status: accepted
+    specs: [s-bandit-rallye-001, s-bandit-rallye-002, s-bandit-rallye-003, s-bandit-rallye-005]
+    decision: js/welt/bandit-rallye.js kapselt Insel-Geographie, Landebahn, Berghöhenfeld und Rallye-Spline; js/physik/rallye-physik.js berechnet Spieler- und KI-Rallyephysik ohne DOM/Three.js; js/core/bandit-rallye-ui.js baut 3D-Szene, Fahrzeuge, Staubspur, WebAudio und HUD.
+    why: Garantiert < 800 Zeilen pro Datei sowie headless Testbarkeit der Logik.
+
+tests:
+  - id: t-bandit-rallye-001
+    title: Insel-Höhenfeld, Landebahn und 4x4-Rallye-Rennen prüfen
+    specs: [s-bandit-rallye-001, s-bandit-rallye-002, s-bandit-rallye-003, s-bandit-rallye-005]
+    suites: [smoke, regression]
+    areas: [bandit-rallye-island]
+    risk: high
+    requires: [local-http-server, headless-edge-webgl]
+    preconditions:
+      - welt.html ist mit dem Parameter rallyetest=1 geladen.
+    steps:
+      - action: Das Höhenfeld an Landebahn, höchstem Berggipfel und Küstenbucht rechts unten abfragen.
+        expected:
+          - Die Landebahn liegt eben auf ca. 0,35 m, der höchste Gipfel ragt über 18 m auf und die Bucht rechts unten weist Meereshöhe auf.
+      - action: Spieler #1 mit Gas/Boost sowie beide KI-Rallye-Wagen über mehrere Sekunden auf der Bergpiste simulieren.
+        expected:
+          - Spieler #1 beschleunigt über 140 km/h, folgt den Berghöhen sicher und alle drei Wagen erhalten gültige Platzierungen von 1 bis 3.
+          - Bei Überfahrt eines Checkpoint-Tores erhöht sich der Checkpoint-Zähler.
+    cleanup: []
+
+  - id: t-bandit-rallye-002
+    title: Einstieg per [#] mit Rallye-Helm, Ausstieg auf der Insel und Fahrzeugbestand prüfen
+    specs: [s-bandit-rallye-004, s-bandit-rallye-005]
+    suites: [regression]
+    areas: [bandit-rallye-island]
+    risk: high
+    requires: [local-http-server, headless-edge-webgl]
+    preconditions:
+      - welt.html ist mit dem Parameter rallyetest=1 geladen.
+    steps:
+      - action: In Modus 13 einsteigen, Verfolger- und Cockpit-Kamera umschalten und danach aussteigen.
+        expected:
+          - In der Verfolgerkamera trägt Lara den Rallye-Helm sichtbar; in der Cockpit-Kamera sind Kopf und Helm ausgeblendet.
+          - Beim Aussteigen bleibt Lara auf der Bandit-Insel innerhalb X = -498..-352, Z = +152..+304.
+          - Es verbleiben exakt zwei G-Klassen im globalen Straßenfahrzeug-Bestand.
+    cleanup: []

@@ -148,7 +148,7 @@
 
   function aktualisiereHUD(z, cZ, cX) {
     if (!sState.hudEl) return;
-    if (EEP.aktiveKamera === 10 || EEP.aktiveKamera === 11 || EEP.aktiveKamera === 12) { sState.hudEl.style.display = 'none'; return; }
+    if (EEP.aktiveKamera === 10 || EEP.aktiveKamera === 11 || EEP.aktiveKamera === 12 || EEP.aktiveKamera === 13) { sState.hudEl.style.display = 'none'; return; }
     var imAlpenBereich = (typeof cX !== 'number' || cX < -95) && (typeof cZ === 'number' && cZ < -70);
     var zeigeHud = Boolean(EEP.aktiveKamera === 8 || z.inSchneewelt || z.transitionAlpha > 0.01 || imAlpenBereich);
     if (!zeigeHud) { sState.hudEl.style.display = 'none'; return; }
