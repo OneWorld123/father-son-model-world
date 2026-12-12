@@ -9,16 +9,16 @@
   EEP.version = EEP.version || {};
   EEP.version.f1Physik = '1.0.0';
 
-  var WORLD_TO_KMH = 13.5;
-  var MAX_KMH = 680.0;
-  var BOOST_KMH = 740.0;
+  var WORLD_TO_KMH = 16.5;
+  var MAX_KMH = 340.0;
+  var BOOST_KMH = 358.0;
   var PIT_LIMIT_KMH = 80.0;
   var RENN_RUNDEN = 12;
 
   var MAX_V = MAX_KMH / WORLD_TO_KMH;
   var BOOST_V = BOOST_KMH / WORLD_TO_KMH;
   var PIT_LIMIT_V = PIT_LIMIT_KMH / WORLD_TO_KMH;
-  var RUECKWAERTS_V = -8.0;
+  var RUECKWAERTS_V = -4.2;
 
   var REIFEN = {
     soft:   { id: 'soft',   name: 'Soft',   farbe: '#ef4444', grip: 1.12, verschleiss: 0.012 },
@@ -29,7 +29,7 @@
   var REIFEN_REIHENFOLGE = ['soft', 'medium', 'hard'];
 
   // Maximale Weltgeschwindigkeit je Gang (1..8)
-  var GANG_SCHWELLEN = [0, 10.0, 16.5, 23.0, 29.5, 36.0, 42.5, 48.5, 55.5];
+  var GANG_SCHWELLEN = [0, 4.2, 6.8, 9.5, 12.2, 14.8, 17.3, 19.6, 22.0];
 
   function clamp(v, minV, maxV) {
     return v < minV ? minV : (v > maxV ? maxV : v);
@@ -271,10 +271,10 @@
     }
 
     // Längskräfte (Beschleunigung, Kiesbett, Bremse)
-    var gasKraft = 32.0 * reifen.grip;
+    var gasKraft = 12.5 * reifen.grip;
     if (sInfo.untergrund === 'kies') gasKraft *= 0.62;
     else if (sInfo.untergrund === 'gras') gasKraft *= 0.45;
-    if (auto.boostAktiv) gasKraft *= 1.40;
+    if (auto.boostAktiv) gasKraft *= 1.32;
 
     if (!auto.automatik && auto.gang === 0) gasKraft = 0;
 
@@ -282,7 +282,7 @@
       var gangCap = auto.automatik
         ? (auto.boostAktiv ? BOOST_V : MAX_V)
         : Math.min(auto.boostAktiv ? BOOST_V : MAX_V, GANG_SCHWELLEN[Math.max(1, auto.gang)] || MAX_V);
-      if (sInfo.untergrund === 'kies') gangCap = Math.min(gangCap, 4.8);
+      if (sInfo.untergrund === 'kies') gangCap = Math.min(gangCap, 4.5);
       if (auto.v < gangCap) {
         auto.v = Math.min(gangCap, auto.v + gasKraft * step);
       }
@@ -292,7 +292,7 @@
 
     if (inp.bremse) {
       if (auto.v > 0.2) {
-        auto.v = Math.max(0, auto.v - 46.0 * Math.min(1.4, effektivGrip) * step);
+        auto.v = Math.max(0, auto.v - 20.0 * Math.min(1.3, effektivGrip) * step);
         auto.bremsGluehen = Math.min(1.0, auto.bremsGluehen + 5.0 * step);
       } else if (auto.automatik || auto.gang === -1) {
         auto.v = Math.max(RUECKWAERTS_V, auto.v - 5.2 * step);
@@ -304,7 +304,7 @@
     // Rollwiderstand & Luftwiderstand
     if (!inp.gas || sInfo.untergrund === 'kies' || sInfo.untergrund === 'gras') {
       var bremsWiderstand = rollWiderstand * (1 + 0.08 * Math.abs(auto.v));
-      if (sInfo.untergrund === 'kies' && auto.v > 4.8) bremsWiderstand += 24.0;
+      if (sInfo.untergrund === 'kies' && auto.v > 4.5) bremsWiderstand += 9.5;
       if (auto.v > 0) auto.v = Math.max(0, auto.v - bremsWiderstand * step);
       else if (auto.v < 0 && !inp.bremse) auto.v = Math.min(0, auto.v + rollWiderstand * step);
     }
@@ -313,7 +313,7 @@
     if (sInfo.inBoxengasse) {
       auto.regenLeuchte = true;
       if (auto.v > PIT_LIMIT_V) {
-        auto.v = Math.max(PIT_LIMIT_V, auto.v - 34.0 * step);
+        auto.v = Math.max(PIT_LIMIT_V, auto.v - 14.0 * step);
       }
     } else {
       auto.regenLeuchte = auto.boostAktiv;
@@ -324,9 +324,9 @@
     var zielLenk = lenkInput * 0.42;
     auto.lenkWinkel += (zielLenk - auto.lenkWinkel) * Math.min(1, 10.0 * step);
     if (Math.abs(auto.v) > 0.15) {
-      var geschwFaktor = clamp(Math.abs(auto.v) / 10.0, 0.30, 1.0);
-      var hochGeschwDampf = 1.0 - 0.22 * clamp(Math.abs(auto.v) / MAX_V, 0, 1);
-      var drehRate = lenkInput * 2.95 * geschwFaktor * hochGeschwDampf * clamp(effektivGrip, 0.55, 1.40);
+      var geschwFaktor = clamp(Math.abs(auto.v) / 6.0, 0.25, 1.0);
+      var hochGeschwDampf = 1.0 - 0.32 * clamp(Math.abs(auto.v) / MAX_V, 0, 1);
+      var drehRate = lenkInput * 2.25 * geschwFaktor * hochGeschwDampf * clamp(effektivGrip, 0.45, 1.3);
       if (auto.v < 0) drehRate = -drehRate;
       auto.yaw = normWinkel(auto.yaw + drehRate * step);
     }
@@ -402,12 +402,12 @@
     auto.boostAktiv = false;
     auto.fluegelOffen = false;
 
-    // Faires, geschmeidiges Renntempo (~630-672 km/h auf Geraden, ruhig durch Kurven)
+    // Faires, geschmeidiges Renntempo (~316-336 km/h auf Geraden, ruhig durch Kurven)
     var zielV = MAX_V * 0.96 * auto.kiTempoFaktor;
     if (maxKruemmung > 0.018) {
-      zielV = clamp(5.8 / Math.sqrt(maxKruemmung), 20.5, MAX_V * 0.94) * auto.kiTempoFaktor;
+      zielV = clamp(3.05 / Math.sqrt(maxKruemmung), 10.2, MAX_V * 0.94) * auto.kiTempoFaktor;
     }
-    if (auto.zielErreicht) zielV = Math.min(zielV, 14.0);
+    if (auto.zielErreicht) zielV = Math.min(zielV, 7.5);
 
     // Überholabstand & seitliches Ausweichen
     var targetQuer = auto.kiBasisQuer;
@@ -421,7 +421,7 @@
           var oInfo = strecke.sucheNaechstenPunkt(other.x, other.z);
           if (Math.abs(oInfo.vorzeichenAbstand - auto.kiZielQuer) < 2.2) {
             targetQuer = oInfo.vorzeichenAbstand >= 0 ? -2.6 : 2.6;
-            if (ds < 5.0) zielV = Math.min(zielV, Math.max(12.0, other.v * 0.96));
+            if (ds < 5.0) zielV = Math.min(zielV, Math.max(8.5, other.v * 0.96));
           }
         }
       }
@@ -429,21 +429,21 @@
     auto.kiZielQuer += (targetQuer - auto.kiZielQuer) * Math.min(1, 3.2 * step);
 
     if (auto.v < zielV) {
-      auto.v = Math.min(zielV, auto.v + 32.0 * step);
+      auto.v = Math.min(zielV, auto.v + 13.5 * step);
       auto.bremsGluehen = Math.max(0, auto.bremsGluehen - 3.0 * step);
     } else {
-      auto.v = Math.max(zielV, auto.v - 40.0 * step);
+      auto.v = Math.max(zielV, auto.v - 16.5 * step);
       auto.bremsGluehen = Math.min(1.0, auto.bremsGluehen + 4.0 * step);
     }
 
     // Strafferes Lenken zum Zielpunkt auf dem Spline
-    var lookPt = strecke.punktBeiBogenlaenge(auto.s + 10.5);
+    var lookPt = strecke.punktBeiBogenlaenge(auto.s + 6.5);
     var zx = lookPt.x + lookPt.nx * auto.kiZielQuer;
     var zz = lookPt.z + lookPt.nz * auto.kiZielQuer;
     var zielYaw = Math.atan2(-(zx - auto.x), -(zz - auto.z));
     var diff = normWinkel(zielYaw - auto.yaw);
     auto.lenkWinkel = clamp(diff * 0.6, -0.35, 0.35);
-    auto.yaw = normWinkel(auto.yaw + clamp(diff * 12.5 * step, -6.5 * step, 6.5 * step));
+    auto.yaw = normWinkel(auto.yaw + clamp(diff * 8.0 * step, -3.8 * step, 3.8 * step));
 
     auto.x += -Math.sin(auto.yaw) * auto.v * step;
     auto.z += -Math.cos(auto.yaw) * auto.v * step;
