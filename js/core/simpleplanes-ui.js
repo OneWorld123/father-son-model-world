@@ -202,7 +202,7 @@
   // --------------------------------------------------------------------------
   function initialisiereMusikPlayer() {
     if (typeof document === 'undefined' || state.ytApiGeladen) return;
-    if (typeof window !== 'undefined' && window.location && /(italientest|f1test|simpleplanestest|stuntparktest|rallyetest)=1/.test(window.location.search || '')) return;
+    if (typeof window !== 'undefined' && window.location && /(italientest|f1test|simpleplanestest|stuntparktest|rallyetest|mexikof1test)=1/.test(window.location.search || '')) return;
     state.ytApiGeladen = true;
 
     var wrap = document.createElement('div');

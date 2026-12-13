@@ -1,0 +1,104 @@
+schema_version: 1
+area: mexico-expansion-f1
+title: Erweiterung Mexiko – Sanddünen-Wüste, Tiefe Schlucht, 3 Brücken, Hafen, Autogarage, Flughafen Mexiko-Ost & Formel-1-Strecke für alle 10 Teams
+
+specs:
+  - id: s-mexico-expansion-f1-001
+    title: Erweiterung Mexiko mit Wüste, Tiefer Schlucht, Brücken, Hafen und Autogarage
+    given:
+      - Die 3D-Welt ist geladen.
+    when: Der Spieler östlich an das bestehende Mexiko angrenzend den Bereich X = +385..+535 und Z = +105..+315 erkundet oder per Schnellreise zur Autogarage springt.
+    then:
+      - Im Westen erstreckt sich eine große Wüste mit welligen Sanddünen, einer Tiefen Schlucht (unter -2,5 m) samt befahrbarer Schluchtbrücke, einer Felsen-Zone mit nördlicher Felsenbrücke zum Hafen-Pier und der Straße "AMG Simpleplanes" mit sanftem ("langsam hoch") sowie steilem ("steil nach oben") Anstieg.
+      - Unten links steht die Autogarage mit Schild, die per Schnellreise sowohl für Mercedes G-Klassen als auch für den Rocket-Buggy erreichbar ist.
+    why: Die Erweiterung bildet alle Wüsten-, Schlucht-, Brücken-, Hafen- und Garagenelemente der Handzeichnung ab.
+
+  - id: s-mexico-expansion-f1-002
+    title: Neuer Flughafen Mexiko-Ost mit langer Landebahn, Terminal, Hangar und Tower
+    given:
+      - Erweiterung Mexiko ist aktiv.
+    when: Ein SimplePlanes-Flugzeug die zentrale Nord-Süd-Landebahn (X = +458..+472, Z = +140..+248) anfliegt oder darauf rollt.
+    then:
+      - Eine 108 m lange, ebene Start- und Landebahn auf 0,35 m Höhe mit gestrichelter weißer Mittellinie sowie nebeneinanderstehenden Gebäuden für Tower, Hangar und Terminal trägt alle Flugzeuge sicher.
+    why: Der neue Flughafen verbindet das Fliegen im Archipel direkt mit der Wüste und der neuen Formel-1-Strecke.
+
+  - id: s-mexico-expansion-f1-003
+    title: Neue Formel-1-Strecke mit Brücke, Box, Feld und Mexiko-Highlights im Infield
+    given:
+      - Die Osthälfte der Mexiko-Erweiterung ist geladen.
+    when: Die Formel-1-Wagen über die geschlossene GP-Rennstrecke fahren.
+    then:
+      - Die geschlossene F1-Rennstrecke verläuft über eine erhabene Überführungs-Brücke im Südosten, besitzt eine eigene Boxengasse (Box) mit 80-km/h-Limit auf der Ostseite und grenzt im Nordosten an ein weites Feld.
+      - Im Strecken-Infield stehen bunte Mexiko-Highlights (Azteken-Sonnentempel, Riesen-Sombrero-Pavillon, Kakteen-Allee, Mariachi-Bühne, Taco-Stand und Wimpelketten).
+    why: Die neue Rennstrecke verbindet schnelles F1-Racing mit landestypischen Sehenswürdigkeiten direkt neben der Bahn.
+
+  - id: s-mexico-expansion-f1-004
+    title: Alle zehn Formel-1-Teams gleichzeitig am Start mit 340 km/h und 12 Runden
+    given:
+      - Der Spieler startet ein Rennen auf der Mexiko-F1-Strecke im Modus 14.
+    when: Die fünf Startampel-Lichter ausgehen und alle zehn Wagen über die Strecke fahren.
+    then:
+      - Der Spieler steuert den Mercedes #12 (Kimi Antonelli) mit Lara Croft im Helm gegen neun unterschiedliche KI-Teams (Ferrari #16, McLaren #4, Red Bull #1, Aston Martin #14, Alpine #10, Williams #23, Haas #27, Audi/Sauber #77 und Racing Bulls #22).
+      - Die Wagen erreichen bis zu 340 km/h (mit Überhol-Boost [Shift] bis 358 km/h), durchlaufen 12 Runden mit Boxenstopp-Möglichkeit und melden laufend Platzierungen von P1/10 bis P10/10.
+    why: Ein volles 10-Team-Starterfeld erfüllt den Wunsch aus der Zeichnung nach einem echten Grand Prix.
+
+  - id: s-mexico-expansion-f1-005
+    title: Direkter Wechsel zwischen Italien-F1 und Mexiko-F1 im HUD ohne Eingriff in EEP.autos
+    given:
+      - Der Spieler befindet sich im Italien-F1-Cockpit (Modus 10) oder im Mexiko-F1-Cockpit (Modus 14).
+    when: Der Spieler im F1-HUD die Umschalt-Schaltfläche "🇲🇽 Mexiko F1 (10 Teams)" bzw. "🇮🇹 Italien F1" anklickt oder per [Enter] aussteigt.
+    then:
+      - Das Cockpit wechselt nahtlos zwischen Italien und der 10-Team-Strecke in Mexiko ohne Überlappung mit fremden Leisten.
+      - Beim Aussteigen steht Lara direkt neben ihrem Mercedes #12 auf der Mexiko-Erweiterung; im globalen Straßenfahrzeug-Bestand verbleiben exakt zwei G-Klassen.
+    why: Ermöglicht einheitliches F1-Fahren auf beiden Kursen unter voller Einhaltung der Architektur-Regeln.
+
+decisions:
+  - id: d-mexico-expansion-f1-001
+    title: Dedizierter Kameramodus 14 mit direktem HUD-Wechsler zu Modus 10
+    status: accepted
+    specs: [s-mexico-expansion-f1-004, s-mexico-expansion-f1-005]
+    decision: Die 10-Team-Mexiko-F1 nutzt Kameramodus 14 (gestartet über den Wechsler im Italien-F1-HUD), bleibt von window.EEP.autos (2 G-Klassen) getrennt und hält die bestehende f1-ui.js unter der 800-Zeilen-Grenze.
+    why: Vermeidet ein Überschreiten der Modulgrenze in f1-ui.js und wahrt alle Bestand-Invarianten.
+
+  - id: d-mexico-expansion-f1-002
+    title: Trennung von Mexiko-Topographie, 10-Team-Physik und 3D-Ansicht
+    status: accepted
+    specs: [s-mexico-expansion-f1-001, s-mexico-expansion-f1-002, s-mexico-expansion-f1-003, s-mexico-expansion-f1-004]
+    decision: js/welt/mexiko-erweiterung.js kapselt Dünen, Schlucht, Brücken, Flughafen und den geschlossenen 10-Team-Kurs ohne DOM/Three.js; js/physik/mexiko-f1-physik.js berechnet 10-Wagen-Physik, Ampel und Boxenstopp; js/core/mexiko-erweiterung-ui.js und js/core/mexiko-f1-ui.js übernehmen 3D-Welt, Highlights, Wagen und HUD.
+    why: Garantiert < 800 Zeilen pro Modul und deterministische Headless-Testbarkeit.
+
+tests:
+  - id: t-mexico-expansion-f1-001
+    title: Wüsten-Topographie, Schlucht, Brücke, Landebahn und 10-Team-Rennen prüfen
+    specs: [s-mexico-expansion-f1-001, s-mexico-expansion-f1-002, s-mexico-expansion-f1-003, s-mexico-expansion-f1-004]
+    suites: [smoke, regression]
+    areas: [mexico-expansion-f1]
+    risk: high
+    requires: [local-http-server, headless-edge-webgl]
+    preconditions:
+      - welt.html ist mit dem Parameter mexikof1test=1 geladen.
+    steps:
+      - action: Das Höhenfeld an Landebahn, Tiefer Schlucht, Schluchtbrücke und Sanddünen abfragen.
+        expected:
+          - Die Landebahn liegt eben bei ca. 0,35 m, die Tiefe Schlucht fällt unter -2,5 m ab, die Schluchtbrücke trägt oberhalb von 0,5 m und die Dünen bilden erkennbare Hügel.
+      - action: Alle zehn F1-Teams im Startfeld erzeugen und mit Gas/Boost bzw. KI-Steuerung über mehrere Sekunden sowie den Abschluss der 12. Runde simulieren.
+        expected:
+          - Alle zehn Fahrzeuge bewegen sich mit realistischem 340-km/h-F1-Tempo (Spieler über 300 km/h), erhalten gültige Platzierungen von 1 bis 10 und schließen nach Runde 12 ordnungsgemäß ab.
+    cleanup: []
+
+  - id: t-mexico-expansion-f1-002
+    title: HUD-Umschaltung, Lara-Helm und Ausstieg auf Mexiko-Erweiterung prüfen
+    specs: [s-mexico-expansion-f1-004, s-mexico-expansion-f1-005]
+    suites: [regression]
+    areas: [mexico-expansion-f1]
+    risk: high
+    requires: [local-http-server, headless-edge-webgl]
+    preconditions:
+      - welt.html ist mit dem Parameter mexikof1test=1 geladen.
+    steps:
+      - action: In Modus 14 einsteigen, Verfolger- und Cockpit-Kamera umschalten und wieder aussteigen.
+        expected:
+          - In der Verfolgerkamera ist Laras Helm sichtbar; in der Cockpit-Kamera ist er ausgeblendet.
+          - Beim Aussteigen bleibt Lara innerhalb X = +385..+535, Z = +105..+315 auf der Mexiko-Erweiterung.
+          - Genau zwei G-Klassen verbleiben im globalen Fahrzeugbestand.
+    cleanup: []

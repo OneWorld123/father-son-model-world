@@ -232,7 +232,7 @@
       if (lara.armR && lara.armR.shoulder) lara.armR.shoulder.rotation.set(0.95, 0, -0.12);
     } else {
       if (helm) helm.visible = false;
-      var inAnderem = [2, 3, 5, 6, 8, 10, 11, 13].indexOf(window.EEP.aktiveKamera) !== -1;
+      var inAnderem = [2, 3, 5, 6, 8, 10, 11, 13, 14].indexOf(window.EEP.aktiveKamera) !== -1;
       if (!inAnderem) {
         if (lara.pelvisGroup) lara.pelvisGroup.position.y = 0.94;
         if (lara.headGroup) lara.headGroup.visible = true;
@@ -278,7 +278,7 @@
   }
 
   function steigeAusBuggyAus() {
-    var lara = window.EEP.laraComp, bg = spk.buggy, sp = EEP.simpleplanes;
+    var lara = window.EEP.laraComp, bg = spk.buggy, sp = EEP.simpleplanes, me = EEP.mexikoErweiterung;
     if (spk.helmGruppe) spk.helmGruppe.visible = false;
     if (lara) {
       if (lara.pelvisGroup) lara.pelvisGroup.position.y = 0.94;
@@ -291,9 +291,11 @@
       if (lara.simKoerper) lara.simKoerper.entfernt = false;
     }
     var ax = bg ? bg.x + 2.8 : -200.0, az = bg ? bg.z + 2.5 : 262.0;
-    if (ax < -210 || ax > -145 || az < 242 || az > 292) { ax = -200.0; az = 262.0; }
-    var ay = sp ? sp.getTerrainHeight(ax, az) : 0.35;
+    var inMex = Boolean(me && me.istImGebiet(ax, az));
+    if (!inMex && (ax < -210 || ax > -145 || az < 242 || az > 292)) { ax = -200.0; az = 262.0; }
+    var ay = inMex ? me.getTerrainHeight(ax, az) : (sp ? sp.getTerrainHeight(ax, az) : 0.35);
     if (sp) sp.zustand._behaltePos = true;
+    if (me) me.zustand._behaltePos = true;
     if (lara) lara.teleportiereZu(ax, Math.max(0.35, ay), az, -90);
     if (spk.hudEl) spk.hudEl.style.display = 'none';
     if (spk.bannerEl) spk.bannerEl.style.display = 'none';
@@ -479,7 +481,7 @@
       if (spk.bannerEl) spk.bannerEl.style.display = 'none';
       if (spk.hudWarAktiv) {
         spk.hudWarAktiv = false;
-        if (cockpit && [8, 10, 11, 13].indexOf(window.EEP.aktiveKamera) === -1) cockpit.classList.remove('auto-modus-oben');
+        if (cockpit && [8, 10, 11, 13, 14].indexOf(window.EEP.aktiveKamera) === -1) cockpit.classList.remove('auto-modus-oben');
       }
       return;
     }
@@ -556,6 +558,11 @@
 
   EEP.stuntparkUI = {
     getBuggyPos: function () { return spk.buggy || { x: -999, z: -999 }; },
+    setBuggyPos: function (x, y, z, yaw) {
+      if (!spk.buggy) return;
+      spk.buggy.x = x; spk.buggy.y = y; spk.buggy.z = z; spk.buggy.yaw = yaw || 0;
+      spk.buggy.v = 0; spk.buggy.vy = 0; spk.buggy.loopAktiv = false; spk.buggy.inDerLuft = false;
+    },
     init: function () {
       if (spk.initialisiert || !EEP.stuntautoPhysik || !EEP.simpleplanes) return;
       var sceneEl = document.querySelector('a-scene');

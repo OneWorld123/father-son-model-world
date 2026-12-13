@@ -250,18 +250,26 @@
       return ereignis;
     }
 
-    // 5. Bodenhöhe (Arena, Brücke, Schanze, Steilkurve, Wippe)
+    // 5. Bodenhöhe (Arena, Brücke, Mexiko-Erweiterung, Schanze, Steilkurve, Wippe)
     var ar = KONFIG.arena, br = KONFIG.bruecke;
+    var me = EEP.mexikoErweiterung;
+    var inMex = Boolean(me && me.istImGebiet(buggy.x, buggy.z));
     var aufBruecke = (buggy.x >= br.xMin && buggy.x <= br.xMax && buggy.z >= br.zMin && buggy.z <= br.zMax);
-    if (!aufBruecke) {
+    if (inMex) {
+      var mg = me.konfig.grenzen;
+      if (buggy.x < mg.xMin + 2) buggy.x = mg.xMin + 2;
+      if (buggy.x > mg.xMax - 2) buggy.x = mg.xMax - 2;
+      if (buggy.z < mg.zMin + 2) buggy.z = mg.zMin + 2;
+      if (buggy.z > mg.zMax - 2) buggy.z = mg.zMax - 2;
+    } else if (!aufBruecke) {
       if (buggy.x < ar.xMin) { buggy.x = ar.xMin; buggy.v *= 0.7; }
       if (buggy.x > ar.xMax) { buggy.x = ar.xMax; buggy.v *= 0.7; }
       if (buggy.z < ar.zMin) { buggy.z = ar.zMin; buggy.v *= 0.7; }
       if (buggy.z > ar.zMax) { buggy.z = ar.zMax; buggy.v *= 0.7; }
     }
 
-    var bodenY = simpleplanes ? simpleplanes.getTerrainHeight(buggy.x, buggy.z) : ar.basisY;
-    if (bodenY < ar.basisY) bodenY = ar.basisY;
+    var bodenY = inMex ? me.getTerrainHeight(buggy.x, buggy.z) : (simpleplanes ? simpleplanes.getTerrainHeight(buggy.x, buggy.z) : ar.basisY);
+    if (!inMex && bodenY < ar.basisY) bodenY = ar.basisY;
     var zielPitch = 0, zielRoll = 0;
 
     // Schanze

@@ -156,16 +156,18 @@
       }
     }
 
-    // Wasser- & Inselboden-Kontakt (SimplePlanes-Archipel + neue Bandit-Rallye-Insel)
+    // Wasser- & Inselboden-Kontakt (SimplePlanes-Archipel + Bandit-Insel + Mexiko-Erweiterung)
     var insel = spWelt && spWelt.findeInselBei(f.x, f.z);
     var br = EEP.banditRallye;
+    var me = EEP.mexikoErweiterung;
     var aufBandit = !insel && br && br.istAufInsel(f.x, f.z);
+    var aufMex = !insel && !aufBandit && me && me.istImGebiet(f.x, f.z);
     f.aufWasser = false;
     f.aufBoden = false;
 
     if (!f.aufDeck) {
-      if ((insel && spWelt) || aufBandit) {
-        var bodenY = aufBandit ? br.getTerrainHeight(f.x, f.z) : spWelt.getTerrainHeight(f.x, f.z);
+      if ((insel && spWelt) || aufBandit || aufMex) {
+        var bodenY = aufBandit ? br.getTerrainHeight(f.x, f.z) : (aufMex ? me.getTerrainHeight(f.x, f.z) : spWelt.getTerrainHeight(f.x, f.z));
         if (f.y <= bodenY + 0.85) {
           f.y = bodenY + 0.85;
           f.aufBoden = true;

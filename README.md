@@ -6,7 +6,7 @@
 [![Engine: Three.js r128 | A-Frame](https://img.shields.io/badge/Engine-Three.js%20r128%20%7C%20A--Frame-black?logo=three.js&logoColor=white)](https://threejs.org)
 [![Rendering: WebGL 2.0 PBR](https://img.shields.io/badge/Rendering-WebGL%202.0%20PBR-orange?logo=webgl&logoColor=white)](https://get.webgl.org/)
 [![Architektur: Modular (< 800 Zeilen)](https://img.shields.io/badge/Architektur-Modular%20%3C%20800%20Zeilen-blueviolet)](#architektur--modulstruktur-js)
-[![Specs: 19 Bereiche | 110 Specs](https://img.shields.io/badge/Specs-19%20Bereiche%20%7C%20110%20Specs-brightgreen)](#fachliche-spezifikationen--produktwissen-specsyaml)
+[![Specs: 20 Bereiche | 115 Specs](https://img.shields.io/badge/Specs-20%20Bereiche%20%7C%20115%20Specs-brightgreen)](#fachliche-spezifikationen--produktwissen-specsyaml)
 [![Tests: Headless Edge PASS](https://img.shields.io/badge/Tests-Headless%20Edge%20PASS-success)](#tests--automatisierte-qualitätssicherung)
 [![Agent: Google Antigravity](https://img.shields.io/badge/Agent-Google%20Antigravity-orange?logo=google&logoColor=white)](https://antigravity.google)
 [![Waffenfrei: 100% Kinderfreundlich](https://img.shields.io/badge/Waffenfrei-100%25%20Kinderfreundlich-ff69b4)](#überblick--kernfeatures)
@@ -16,7 +16,7 @@
 ## Inhaltsverzeichnis
 
 1. [Überblick & Kernfeatures](#überblick--kernfeatures)
-2. [Die 8 Spielwelten & Kontinente](#die-8-spielwelten--kontinente)
+2. [Die 9 Spielwelten & Kontinente](#die-9-spielwelten--kontinente)
 3. [Fahrzeuge, Züge, Flugzeuge, Schiffe & Avatare](#fahrzeuge-züge-flugzeuge-schiffe--avatare)
 4. [Interaktives Steuerpult & Cockpit-Referenz](#interaktives-steuerpult--cockpit-referenz)
 5. [Systemvoraussetzungen & GPU-Optimierung](#systemvoraussetzungen--gpu-optimierung)
@@ -44,7 +44,7 @@ Die **3D-Modelleisenbahn & Abenteuerwelt** verwirklicht den Traum einer riesigen
 
 ---
 
-## Die 8 Spielwelten & Kontinente
+## Die 9 Spielwelten & Kontinente
 
 Alle Regionen sind über Straßen, Schienenstrecken, Tunnel, Seewege oder Flugrouten nahtlos miteinander verbunden oder per Schnellreise-HUD in Sekunden erreichbar:
 
@@ -122,6 +122,13 @@ flowchart TD
 
 ![Bandit Airport & Bergische Rallye-Insel mit Landebahn, Bergen, blauen Pfeilen und 4x4 Rallye-Rennen](docs/screenshots/bandit-rallye-insel.png)
 
+### 9. Erweiterung Mexiko & 10-Team Formel 1
+* **Wüste, Schlucht & 3 Brücken:** Direkt östlich an Mexiko angedockt (`X = +385..+535`, `Z = +105..+315`) liegt eine weitläufige Sanddünen-Wüste mit tiefer Schlucht, Schluchtbrücke, nördlichen Felsen, Felsenbrücke bis zum **Hafen Mexiko**, der `Autogarage` sowie der Straße `"AMG Simpleplanes"` (`"langsam hoch"` & `"steil nach oben"`).
+* **Flughafen Mexiko-Ost & Feld:** Zentrales Rollfeld mit `108 m` gestrichelter Landebahn, Tower, Hangar und Terminal – anfliegbar für alle vier SimplePlanes-Flugzeuge – neben einem nordöstlichen Blumen-/Wiesenfeld (`Feld`).
+* **10-Team Formel-1-GP & Mexiko-Highlights:** Geschlossener Grand-Prix-Rundkurs mit südöstlicher Überführungs-**Brücke**, östlicher **Box** (`80 km/h` Boxen-Limiter & `2,5s` Boxenstopp), `MEXIKO HIGHLIGHTS`-Infield (Sonnentempel, Sombrero, Kakteen) und allen **10 F1-Teams** (Mercedes #12 bis Haas #27) bei `340 km/h` (`358 km/h` Überhol-Boost) über 12 Runden mit Live-Platzierung (`P1/10..P10/10`).
+
+![Erweiterung Mexiko mit allen 10 F1-Teams, Mexiko-Highlights, Box, Flughafen und Wüste](docs/screenshots/mexiko-erweiterung-f1.png)
+
 ---
 
 ## Fahrzeuge, Züge, Flugzeuge, Schiffe & Avatare
@@ -151,7 +158,7 @@ flowchart TD
 
 ### 5. Mercedes-AMG F1 #12 (Kimi Antonelli) & KI-Renngegner
 * **Originalgetreues F1-Detailmodell:** Silber/Schwarz/Petronas-Türkis mit Startnummer `12`, italienischer Trikolore, `"ANTONELLI"` am Halo, beweglicher Active-Aero-Heckflügelklappe beim Überhol-Boost (`[Shift]`), glühenden Bremsscheiben und farbigen Reifenringen (`Soft` rot / `Medium` gelb / `Hard` weiß).
-* **Lara mit Rennhelm & 3 KI-Gegner:** Lara Croft steigt per `[0]` oder `[Enter]` mit Rennhelm ins Cockpit und fährt im Uhrzeigersinn gegen drei KI-Gegner (Ferrari #16, McLaren #4, Aston Martin #14) – inklusive Startampel (`[R]`), 3 Sektorzeiten, 8-Gang-Schaltung, V6-Hybrid-Sound und 2,5s-Boxenstopp mit animierter Boxencrew.
+* **Lara mit Rennhelm & Streckenwechsel (Italien ⇄ Mexiko 10 Teams):** Lara Croft steigt per `[0]` oder `[Enter]` mit Rennhelm ins Cockpit (`340 km/h`, `358 km/h` Boost) und fährt entweder in **Italien** gegen drei KI-Gegner (Ferrari #16, McLaren #4, Aston Martin #14) oder per direktem HUD-Schalter (`🇲🇽 Mexiko F1 (10 Teams)` ⇄ `🇮🇹 Italien F1`, Modus `14`) auf der **Erweiterung Mexiko** gegen alle **9 anderen F1-Teams** – inklusive Startampel (`[R]`), 3 Sektorzeiten, 8-Gang-Schaltung, V6-Hybrid-Sound und 2,5s-Boxenstopp mit animierter Boxencrew. Für G-Klassen (`🔧 Mexiko Autogarage`) und den Rocket-Buggy (`🏜️ Mexiko Wüste`) stehen zudem Schnellreise-Buttons bereit.
 
 ![Kimi Antonellis Mercedes F1 #12 mit Lara Croft im Helm vor Start/Arrivo und Boxengasse](docs/screenshots/italien-f1-antonelli.png)
 
@@ -320,6 +327,7 @@ Das Repository arbeitet streng nach dem **Spec-First-Prinzip** (dokumentiert in 
 | **[`specs/italy-island.yaml`](specs/italy-island.yaml)** | Italien-Insel im Atlantik, Formel-Rennstrecke, Kolosseum, Südtirol, Pisa, Venedig & Volare-Musik |
 | **[`specs/lara-croft.yaml`](specs/lara-croft.yaml)** | 3rd-Person-Steuerung, Klettern, Fackel, 100% waffenfreies Gameplay |
 | **[`specs/mexico-world.yaml`](specs/mexico-world.yaml)** | Maya-Pyramide, Kupfer-Canyon, dichter Dschungel und Azteken-Ruinen |
+| **[`specs/mexico-expansion-f1.yaml`](specs/mexico-expansion-f1.yaml)** | Erweiterung Mexiko (Wüste, Schlucht, Brücken, Hafen, Autogarage, Flughafen) & 10-Team Formel 1 |
 | **[`specs/pyramid-chamber.yaml`](specs/pyramid-chamber.yaml)** | Tomb-Raider-Schatzkammer, Skarabäus-Schalter, Steintor, Tempelmusik |
 | **[`specs/ship-airplane-controls.yaml`](specs/ship-airplane-controls.yaml)** | Steuerbare Autofähre (Mein Schiff), Ruder/Schraube, Flughafen & Runway |
 | **[`specs/simpleplanes-world.yaml`](specs/simpleplanes-world.yaml)** | SimplePlanes-Archipel (4 Inseln), USS Tiny Flugzeugträger, 4 Stunt-Flugzeuge & 10 Ringe |
@@ -361,6 +369,9 @@ powershell -ExecutionPolicy Bypass -File .\test_auto.ps1 -Query "stuntparktest=1
 
 # 9. Bandit Airport, Bergische Rallye-Insel & 4x4 Rennen:
 powershell -ExecutionPolicy Bypass -File .\test_auto.ps1 -Query "rallyetest=1" -OutName "screenshot_rallye.png" -WaitSeconds 2
+
+# 10. Erweiterung Mexiko & 10-Team Formel 1:
+powershell -ExecutionPolicy Bypass -File .\test_auto.ps1 -Query "mexikof1test=1" -WaitSeconds 2
 ```
 
 ---
@@ -372,13 +383,13 @@ powershell -ExecutionPolicy Bypass -File .\test_auto.ps1 -Query "rallyetest=1" -
 | **[`welt.html`](welt.html)** | **Haupt-Szene:** Die lebendige 3D-Modellbahn- und Abenteuer-Welt. |
 | **[`README.md`](README.md)** | Dieses Dokument (Projektübersicht, Schnellstart, Steuerung, Architektur). |
 | **[`.agents/rules/eep.md`](.agents/rules/eep.md)** | Verbindliche Entwicklungs- und Architekturregeln für alle KI-Agenten. |
-| **[`validate_specs.ps1`](validate_specs.ps1)** | Automatischer Validierer für alle 19 Spezifikationsdateien unter `specs/`. |
+| **[`validate_specs.ps1`](validate_specs.ps1)** | Automatischer Validierer für alle 20 Spezifikationsdateien unter `specs/`. |
 | **[`test_auto.ps1`](test_auto.ps1)** | Headless-Edge Testrunner mit echtem WebGL, GPU-Logs und Screenshot-Erzeugung. |
 | **[`baukasten.js`](baukasten.js)** | A-Frame Kernkomponenten für Gleise, Züge und Landschaft (eingefroren). |
-| **[`js/core/`](js/core/)** | View- und HUD-Brücken (`bandit-rallye-ui`, `stuntpark-ui`, `simpleplanes-ui`, `stuntflug-ui`, `f1-ui`, `italien-ui`, `italien-wahrzeichen-ui`, `alpenvorland-ui`, `schneewelt-ui`, `pyramiden-ui`, `flug-transport-ui`, `perf-lod`). |
-| **[`js/welt/`](js/welt/)** | Reine Domänenlogik (`bandit-rallye`, `simpleplanes`, `italien`, `rennstrecke`, `alpenvorland`, `schneewelt`, `mexiko`, `pyramiden-kammer`, `fahrzeug-transport`, `welt-karte`). |
-| **[`js/physik/`](js/physik/)** | Reine Physik-Engines (`rallye-physik`, `stuntauto-physik`, `stuntflug-physik`, `f1-physik`, `fahrzeug-physik`, `flug-physik`, `kollision`, `schaden`). |
-| **[`specs/`](specs/)** | Formale Spezifikationen (19 Dateien, 110 Specs, 53 Decisions, 40 Tests). |
+| **[`js/core/`](js/core/)** | View- und HUD-Brücken (`mexiko-erweiterung-ui`, `mexiko-f1-ui`, `bandit-rallye-ui`, `stuntpark-ui`, `simpleplanes-ui`, `stuntflug-ui`, `f1-ui`, `italien-ui`, `italien-wahrzeichen-ui`, `alpenvorland-ui`, `schneewelt-ui`, `pyramiden-ui`, `flug-transport-ui`, `perf-lod`). |
+| **[`js/welt/`](js/welt/)** | Reine Domänenlogik (`mexiko-erweiterung`, `bandit-rallye`, `simpleplanes`, `italien`, `rennstrecke`, `alpenvorland`, `schneewelt`, `mexiko`, `pyramiden-kammer`, `fahrzeug-transport`, `welt-karte`). |
+| **[`js/physik/`](js/physik/)** | Reine Physik-Engines (`mexiko-f1-physik`, `rallye-physik`, `stuntauto-physik`, `stuntflug-physik`, `f1-physik`, `fahrzeug-physik`, `flug-physik`, `kollision`, `schaden`). |
+| **[`specs/`](specs/)** | Formale Spezifikationen (20 Dateien, 115 Specs, 55 Decisions, 42 Tests). |
 | **[`docs/`](docs/)** | Ausführliche Dokumentation ([`specs-decisions-tests.md`](docs/specs-decisions-tests.md)) und Bildmaterial ([`docs/screenshots/`](docs/screenshots/)). |
 | **[`models/`](models/)** | 3D-GLTF-Modelle (Kenney Train Kit, City Kit, Sächsische Schmalspurmodelle). |
 | **[`sounds/`](sounds/)** | Audio-Dateien und Klangeffekte für Lokomotiven, Glocken und Umwelt. |
